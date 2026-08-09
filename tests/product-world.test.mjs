@@ -21,7 +21,7 @@ assert.deepEqual(manifest.runtime_states, ["PROCEED", "NEEDS_REVIEW", "SILENCE"]
 assert.deepEqual(manifest.presentation_states, ["SHOW", "REVIEW", "BLOCK"]);
 assert.deepEqual(manifest.places.map((place) => place.id), ["field", "gate", "evidence", "archive", "private"]);
 assert.equal(new Set(manifest.forms.map((form) => form.id)).size, manifest.forms.length);
-assert.equal(manifest.forms.length, 9);
+assert.equal(manifest.forms.length, 10);
 
 const lifecycle = new Set(["PUBLIC_NOW", "PRIVATE_NOW", "LOCAL_VERIFIED", "CANDIDATE_REVIEW", "HELD_FUTURE"]);
 manifest.forms.forEach((form) => {
@@ -34,6 +34,8 @@ manifest.forms.forEach((form) => {
 assert.equal(manifest.forms.find((form) => form.id === "skill-forge")?.lifecycle, "CANDIDATE_REVIEW");
 assert.equal(manifest.forms.find((form) => form.id === "skill-marketplace")?.lifecycle, "HELD_FUTURE");
 assert.equal(manifest.forms.find((form) => form.id === "semeai-local")?.lifecycle, "LOCAL_VERIFIED");
+assert.equal(manifest.forms.find((form) => form.id === "mission-control")?.lifecycle, "PRIVATE_NOW");
+assert.equal(manifest.forms.find((form) => form.id === "mission-control")?.action, "/account/?next=/mission/");
 assert.match(manifest.claim_boundary, /does not create or prove AGI/i);
 assert.doesNotMatch(JSON.stringify(manifest), /solves AGI|AGI solved|guarantees safety/i);
 

@@ -96,6 +96,7 @@
 
   function currentRoute() {
     if (path === "/crm/" || path.endsWith("/crm/index.html")) return "crm";
+    if (path === "/mission/" || path.endsWith("/mission/index.html")) return "mission";
     if (path === "/workspace/" || path.endsWith("/workspace/index.html")) return "workspace";
     if (path === "/account/" || path.endsWith("/account/index.html") || path.endsWith("/account.html")) return "account";
     if (path.includes("/skills/")) return "skills";
@@ -198,6 +199,14 @@
         routes: [
           privateRoute,
           {
+            key: "mission",
+            i18n: "shell.nav.mission",
+            label: "Mission Control",
+            href: "/mission/",
+            role: "Orchestration",
+            summary: "Real Benchmark to production Gate continuity",
+          },
+          {
             key: "dashboard",
             i18n: "shell.system.dashboard.label",
             label: "Operator dashboard",
@@ -227,6 +236,7 @@
           { key: "system", i18n: "shell.nav.system", label: "System Atlas", href: "/system/", role: "Product model", roleI18n: "shell.system.atlas.role", summary: "Current, local, candidate, and held forms", summaryI18n: "shell.system.atlas.summary" },
           { key: "pilot", i18n: "shell.nav.pilot", label: "Gate Technical Pilot", href: "/pilots/support.html", role: "Working entry", summary: "One bounded release-control workflow" },
           privateRoute,
+          { key: "mission", i18n: "shell.nav.mission", label: "Mission Control", href: "/mission/", role: "Orchestration", summary: "Real Benchmark to production Gate continuity" },
         ],
       },
       {

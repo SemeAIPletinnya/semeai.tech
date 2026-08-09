@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SemeAI · Mission Control</title>
+    <meta name="description" content="A private orchestration surface joining the real Repository Evidence Benchmark to the real SemeAI Gate." />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com https://api.semeai.tech https://*.supabase.co wss://*.supabase.co; img-src 'self' data: https://*.supabase.co https://avatars.githubusercontent.com https://lh3.googleusercontent.com; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'" />
+    <link rel="canonical" href="https://semeai.tech/mission/" />
+    <link rel="icon" href="/assets/brand/semeai-favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/css/brand.css?v=20260726b" />
+    <link rel="stylesheet" href="/assets/css/site.css?v=20260808-production" />
+    <link rel="stylesheet" href="/assets/css/identity.css?v=20260808-identity-v1" />
+    <link rel="stylesheet" href="/assets/css/private-world.css?v=20260809-reference-pass" />
+    <link rel="stylesheet" href="/assets/css/mission-control.css?v=20260809-mission-v1" />
+  </head>
+  <body class="identity-route private-world-route mission-route" data-identity-route="mission">
+    <a class="skip-link" href="#mission-console" data-mission-i18n="skip">Skip to Mission Control</a>
+
+    <div class="mission-world" aria-hidden="true">
+      <div class="mission-depth mission-depth--near"></div>
+      <div class="mission-depth mission-depth--far"></div>
+      <div class="mission-authority-axis"><i></i><i></i><i></i></div>
+      <div class="mission-horizon"></div>
+      <div class="mission-traces"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <div id="identity-restoring" class="private-route-state is-visible" role="status" aria-live="polite" hidden>
+      <span class="identity-orbit" aria-hidden="true"></span>
+      <p data-identity-i18n="workspace.restoring">Verifying the private session…</p>
+    </div>
+    <div id="identity-unconfigured" class="private-route-state" hidden>
+      <h1 data-identity-i18n="identity.unconfigured.title">Identity infrastructure is ready for provider configuration.</h1>
+      <p data-identity-i18n="identity.unconfigured.body">No simulated sign-in is available.</p>
+      <a class="identity-action" href="/account/?next=/mission/">Account</a>
+    </div>
+    <div id="identity-error" class="private-route-state" role="alert" hidden>
+      <h1 data-identity-i18n="identity.error.title">The identity boundary did not open.</h1>
+      <p id="identity-error-message" data-identity-i18n="identity.error.retry">No private Mission Control data was exposed.</p>
+      <a class="identity-action" href="/account/?next=/mission/">Sign in</a>
+    </div>
+
+    <div id="mission-private" class="mission-shell" hidden>
+      <header class="mission-topbar">
+        <a class="private-brand" href="/" aria-label="SemeAI home">
+          <img src="/assets/brand/semeai-mark.svg" alt="" />
+          <span><strong>SemeAI</strong><small>MISSION CONTROL / V1</small></span>
+        </a>
+        <nav aria-label="Mission Control actions">
+          <a href="/system/" data-mission-i18n="nav.system">System</a>
+          <a href="/workspace/" data-mission-i18n="nav.workspace">Workspace</a>
+          <a href="/account/" data-mission-i18n="nav.account">Account</a>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button class="lang-btn" data-lang="en" type="button">EN</button>
+            <button class="lang-btn" data-lang="uk" type="button">UA</button>
+            <button class="lang-btn" data-lang="ru" type="button">RU</button>
+          </div>
+          <button type="button" data-identity-sign-out data-mission-i18n="nav.signout">Sign out</button>
+        </nav>
+      </header>
+
+      <main id="mission-console" class="mission-main">
+        <section class="mission-hero" aria-labelledby="mission-title">
+          <div class="mission-hero-copy">
+            <p class="mission-kicker"><span>PRIVATE NOW</span><b data-mission-i18n="hero.kicker">ONE REAL LOOP</b></p>
+            <h1 id="mission-title"><span data-mission-i18n="hero.titleA">Evidence enters.</span><em data-mission-i18n="hero.titleB">Authority holds.</em></h1>
+            <p data-mission-i18n="hero.lead">Join a real public repository capture to an exact pre-Gate candidate, a production decision receipt, and an inspectable continuity link.</p>
+            <div class="mission-boundary-strip" role="note">
+              <span>BENCHMARK ≠ GATE</span><span>IDENTITY ≠ AUTHORITY</span><span>AXIOM = WITNESS</span>
+            </div>
+          </div>
+          <aside class="mission-identity-plinth" aria-label="Active private identity">
+            <p data-mission-i18n="identity.label">ACTIVE PRIVATE IDENTITY</p>
+            <strong id="mission-display-name">—</strong>
+            <span id="mission-email">—</span>
+            <dl>
+              <div><dt data-mission-i18n="identity.providers">Providers</dt><dd id="mission-providers">—</dd></div>
+              <div><dt>SEMEAI USER</dt><dd id="mission-user-id">—</dd></div>
+            </dl>
+          </aside>
+          <aside class="mission-axiom" data-mission-axiom="ATTENTIVE" aria-label="Axiom continuity witness">
+            <div class="mission-axiom-architecture" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="/assets/brand/axiom-witness.svg" alt="" />
+            <div><span>AXIOM / <b id="mission-axiom-state">ATTENTIVE</b></span><p id="mission-axiom-message" data-mission-i18n="axiom.attentive">Witnessing the private session. Never deciding.</p></div>
+          </aside>
+        </section>
+
+        <ol class="mission-spine" aria-label="Mission sequence">
+          <li data-spine-step="identity" data-state="complete"><span>00</span><b data-mission-i18n="spine.identity">Identity</b><small>RLS ACCESS</small></li>
+          <li data-spine-step="evidence" data-state="active"><span>01</span><b data-mission-i18n="spine.evidence">Evidence</b><small>PUBLIC REPO</small></li>
+          <li data-spine-step="candidate" data-state="waiting"><span>02</span><b data-mission-i18n="spine.candidate">Candidate</b><small>PRE-GATE</small></li>
+          <li data-spine-step="gate" data-state="waiting"><span>03</span><b>Gate</b><small>AUTHORITY</small></li>
+          <li data-spine-step="continuity" data-state="waiting"><span>04</span><b data-mission-i18n="spine.continuity">Continuity</b><small>LINKED TRACE</small></li>
+        </ol>
+
+        <section class="mission-stage mission-stage--evidence" data-mission-stage="evidence" aria-labelledby="evidence-title">
+          <header class="mission-stage-heading">
+            <div><p>01 / REAL BENCHMARK</p><h2 id="evidence-title" data-mission-i18n="evidence.title">Name the evidence surface.</h2></div>
+            <span class="stage-authority">PRESENTATION AUTHORITY ONLY</span>
+          </header>
+          <div class="mission-stage-grid">
+            <form id="mission-benchmark-form" class="mission-instrument" novalidate>
+              <label for="mission-repository" data-mission-i18n="evidence.label">PUBLIC GITHUB REPOSITORY</label>
+              <div class="mission-input-line">
+                <input id="mission-repository" name="repository" value="SemeAIPletinnya/semeai-gate-basic" autocomplete="off" autocapitalize="none" spellcheck="false" required />
+                <button id="mission-benchmark-run" type="submit"><span data-mission-i18n="evidence.run">ASSEMBLE EVIDENCE</span><b aria-hidden="true">↗</b></button>
+              </div>
+              <p id="mission-benchmark-status" class="mission-status" role="status" aria-live="polite" data-state="idle" data-mission-i18n="evidence.ready">Ready. No result announced.</p>
+              <p id="mission-benchmark-error" class="mission-error" role="alert"></p>
+              <small data-mission-i18n="evidence.boundary">V1 reads a bounded public GitHub surface. No clone, execution, private-repository access, or account sync.</small>
+            </form>
+            <aside id="mission-benchmark-result" class="mission-result-plane" hidden>
+              <div class="mission-result-seal" aria-hidden="true"><i></i><i></i><i></i><b id="mission-score">—</b></div>
+              <div>
+                <p><span id="mission-benchmark-gate">—</span> / BENCHMARK PRESENTATION GATE</p>
+                <h3 id="mission-repository-name">—</h3>
+                <dl>
+                  <div><dt>COMMIT</dt><dd><code id="mission-commit">—</code></dd></div>
+                  <div><dt>7 SIGNALS</dt><dd id="mission-category-line">—</dd></div>
+                  <div><dt>LOCAL RECEIPT</dt><dd><code id="mission-benchmark-hash">—</code></dd></div>
+                </dl>
+                <p class="mission-nonclaim" data-mission-i18n="evidence.nonclaim">Visible evidence presentation, not quality, security, intelligence, or readiness certification.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="mission-stage mission-stage--gate" data-mission-stage="gate" aria-labelledby="gate-title" data-state="locked">
+          <header class="mission-stage-heading">
+            <div><p>02–03 / CANDIDATE → AUTHORITY</p><h2 id="gate-title" data-mission-i18n="gate.title">Bind one exact candidate.</h2></div>
+            <span class="stage-authority stage-authority--gate">SaC / PoR / GATE AUTHORITY</span>
+          </header>
+
+          <div class="mission-gate-grid">
+            <form id="mission-gate-form" class="mission-instrument mission-candidate-form" novalidate>
+              <fieldset id="mission-gate-fieldset" disabled>
+                <legend class="sr-only">Candidate and policy bindings</legend>
+                <button id="mission-load-fixture" class="mission-fixture" type="button" data-mission-i18n="gate.fixture">LOAD PUBLISHED CONTRACT FIXTURE</button>
+                <div class="mission-token-row">
+                  <label for="mission-gate-token" data-mission-i18n="gate.token">GATE API SESSION OR KEY</label>
+                  <div><input id="mission-gate-token" type="password" autocomplete="off" placeholder="Session-only · never rendered" /><span id="mission-token-state">NOT CONNECTED</span></div>
+                  <small data-mission-i18n="gate.tokenBoundary">Supabase identity and Gate API authorization are separate boundaries. The key is never added to receipts or continuity.</small>
+                </div>
+                <label for="mission-user-message" data-mission-i18n="gate.message">USER MESSAGE</label>
+                <textarea id="mission-user-message" rows="2" maxlength="4000" required></textarea>
+                <label for="mission-candidate" data-mission-i18n="gate.candidate">EXACT PRE-GATE CANDIDATE</label>
+                <textarea id="mission-candidate" rows="4" maxlength="8000" required></textarea>
+                <div class="mission-binding-grid">
+                  <div><label for="mission-business-data">BUSINESS DATA / JSON</label><textarea id="mission-business-data" rows="4" spellcheck="false">{}</textarea></div>
+                  <div><label for="mission-business-rules">BUSINESS RULES / JSON</label><textarea id="mission-business-rules" rows="4" spellcheck="false">{}</textarea></div>
+                </div>
+                <label for="mission-business-risk">BUSINESS RISK</label>
+                <input id="mission-business-risk" value="unspecified" maxlength="120" />
+                <button id="mission-gate-run" class="mission-gate-run" type="submit"><span data-mission-i18n="gate.run">RUN PRODUCTION GATE</span><b aria-hidden="true"></b></button>
+              </fieldset>
+              <p id="mission-gate-status" class="mission-status" role="status" aria-live="polite" data-state="locked" data-mission-i18n="gate.locked">Run the real Benchmark first.</p>
+              <p id="mission-gate-error" class="mission-error" role="alert"></p>
+            </form>
+
+            <aside id="mission-gate-terminal" class="mission-gate-terminal" data-decision="IDLE" aria-live="polite">
+              <div class="mission-terminal-state"><span>TERMINAL STATE</span><strong id="mission-terminal-action">IDLE</strong></div>
+              <h3 id="mission-terminal-title" tabindex="-1" data-mission-i18n="terminal.idle">Candidate remains on the unreleased side.</h3>
+              <p id="mission-terminal-reason" data-mission-i18n="terminal.waiting">No authoritative response has arrived.</p>
+              <blockquote id="mission-released-output" hidden></blockquote>
+              <dl id="mission-decision-facts" hidden>
+                <div><dt>CANONICAL</dt><dd id="mission-internal-decision">—</dd></div>
+                <div><dt>DECISION RECEIPT</dt><dd><code id="mission-decision-receipt">—</code></dd></div>
+                <div><dt>EXECUTION RECEIPT</dt><dd>NOT CREATED</dd></div>
+              </dl>
+              <p id="mission-terminal-boundary" class="mission-nonclaim" data-mission-i18n="terminal.boundary">Only PROCEED may reveal the exact hash-verified candidate.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="mission-stage mission-stage--continuity" data-mission-stage="continuity" aria-labelledby="continuity-title" data-state="waiting">
+          <header class="mission-stage-heading">
+            <div><p>04 / RECEIPT CONTINUITY</p><h2 id="continuity-title" data-mission-i18n="continuity.title">Decision resolves. Trace persists.</h2></div>
+            <span class="stage-authority">BROWSER SESSION / NON-AUTHORITY</span>
+          </header>
+          <div class="mission-continuity-grid">
+            <ol id="mission-timeline" class="mission-timeline">
+              <li data-event="identity" data-state="complete"><span>IDENTITY</span><b data-mission-i18n="continuity.identity">Private session restored</b><small>RLS ACCESS / NOT RELEASE AUTHORITY</small></li>
+              <li data-event="benchmark" data-state="waiting"><span>BENCHMARK</span><b data-mission-i18n="continuity.noBenchmark">No presentation receipt</b><small>WAITING</small></li>
+              <li data-event="gate" data-state="waiting"><span>GATE</span><b data-mission-i18n="continuity.noGate">No decision receipt</b><small>WAITING</small></li>
+              <li data-event="execution" data-state="waiting"><span>EXECUTION</span><b data-mission-i18n="continuity.noExecution">No execution requested</b><small>SEPARATE RECEIPT REQUIRED</small></li>
+            </ol>
+            <aside id="mission-link" class="mission-link" hidden>
+              <p data-mission-i18n="continuity.link">MISSION CONTINUITY LINK</p>
+              <code id="mission-link-hash">—</code>
+              <dl>
+                <div><dt>BENCHMARK RECEIPT</dt><dd id="mission-link-benchmark">—</dd></div>
+                <div><dt>DECISION RECEIPT</dt><dd id="mission-link-decision">—</dd></div>
+                <div><dt>STATE</dt><dd id="mission-link-state">—</dd></div>
+              </dl>
+              <p data-mission-i18n="continuity.boundary">Integrity link, not a signature, release decision, account-synchronized record, or execution receipt.</p>
+              <button id="mission-download-link" type="button" data-mission-i18n="continuity.download">DOWNLOAD CONTINUITY JSON</button>
+            </aside>
+          </div>
+        </section>
+
+        <footer class="mission-footer">
+          <p data-mission-i18n="footer">Mission Control orchestrates real surfaces. It does not create evidence, decide release, execute candidates, or grant Axiom authority.</p>
+          <nav><a href="/benchmark/">FULL BENCHMARK</a><a href="/gate.html">GATE CHAMBER</a><a href="/docs/runtime_decision_contract.md">RUNTIME CONTRACT</a></nav>
+        </footer>
+      </main>
+    </div>
+
+    <noscript>
+      <div class="identity-noscript">
+        <h1>Mission Control requires JavaScript and a verified private identity.</h1>
+        <p>The public Benchmark and Gate contracts remain available separately. No candidate is released and no private data is loaded without the required runtime.</p>
+        <p><a href="/benchmark/">Benchmark</a> · <a href="/gate.html">Gate</a> · <a href="/account/?next=/mission/">Account</a></p>
+      </div>
+    </noscript>
+
+    <script src="/assets/js/i18n.js?v=20260724a"></script>
+    <script src="/assets/js/identity-config.js?v=20260808-identity-v1"></script>
+    <script src="/assets/js/api.js?v=20260801-production"></script>
+    <script src="/benchmark/assets/benchmark.js?v=20260809-mission-v1"></script>
+    <script type="module" src="/assets/js/identity-app.mjs?v=20260809-mission-v1"></script>
+    <script type="module" src="/assets/js/mission-control.mjs?v=20260809-mission-v1"></script>
+  </body>
+</html>

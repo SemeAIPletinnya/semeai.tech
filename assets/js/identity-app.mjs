@@ -7,7 +7,7 @@ if (window.top !== window.self) {
 }
 
 const SESSION_STORAGE_KEY = "semeai_identity_session";
-const ALLOWED_PRIVATE_ROUTES = new Set(["/account/", "/workspace/", "/crm/"]);
+const ALLOWED_PRIVATE_ROUTES = new Set(["/account/", "/workspace/", "/mission/", "/crm/"]);
 const route = document.body?.dataset.identityRoute || "";
 
 export function safeNextPath(value, fallback = "/workspace/") {
@@ -209,7 +209,7 @@ async function initAccount(client) {
   bindSignOut(client);
 }
 
-async function initWorkspace(client) {
+async function initWorkspace(client, surface = "workspace") {
   const states = ["identity-restoring", "identity-unconfigured", "identity-error"];
   const providerError = errorFromLocation();
   if (providerError) {
@@ -220,16 +220,19 @@ async function initWorkspace(client) {
   }
   const identity = await validatedIdentity(client);
   if (!identity) {
-    location.replace(`/account/?next=${encodeURIComponent("/workspace/")}&reason=auth_required`);
+    const requested = surface === "mission" ? "/mission/" : "/workspace/";
+    location.replace(`/account/?next=${encodeURIComponent(requested)}&reason=auth_required`);
     return;
   }
   const profile = publicProfileFromUser(identity.user, await profileFor(client, identity.user.id));
-  setText("workspace-display-name", profile.displayName);
-  setText("workspace-email", profile.email);
-  setText("workspace-providers", profile.providers.map(providerLabel).join(" + ") || "Provider identity");
-  setText("workspace-user-id", profile.id);
+  const prefix = surface === "mission" ? "mission" : "workspace";
+  setText(`${prefix}-display-name`, profile.displayName);
+  setText(`${prefix}-email`, profile.email);
+  setText(`${prefix}-providers`, profile.providers.map(providerLabel).join(" + ") || "Provider identity");
+  setText(`${prefix}-user-id`, profile.id);
   states.forEach((id) => { const node = byId(id); if (node) node.hidden = true; });
-  byId("workspace-private").hidden = false;
+  const privateSurface = byId(`${prefix}-private`);
+  if (privateSurface) privateSurface.hidden = false;
   setRuntimeState("signed-in");
   bindSignOut(client);
 }
@@ -375,11 +378,13 @@ async function initCrm(client) {
 }
 
 async function init() {
+  const restoring = byId("identity-restoring");
+  if (restoring) restoring.hidden = false;
   applyIdentityCopy();
   const config = window.SEMEAI_IDENTITY_CONFIG || {};
   if (!configured(config)) {
     if (route !== "account") {
-      const requested = route === "crm" ? "/crm/" : "/workspace/";
+      const requested = route === "crm" ? "/crm/" : route === "mission" ? "/mission/" : "/workspace/";
       location.replace(`/account/?next=${encodeURIComponent(requested)}&reason=identity_configuration`);
       return;
     }
@@ -397,7 +402,8 @@ async function init() {
 
   try {
     if (route === "account") await initAccount(client);
-    else if (route === "workspace") await initWorkspace(client);
+    else if (route === "workspace") await initWorkspace(client, "workspace");
+    else if (route === "mission") await initWorkspace(client, "mission");
     else if (route === "crm") await initCrm(client);
   } catch (error) {
     setText("identity-error-message", error?.message || t("identity.error.retry"));
