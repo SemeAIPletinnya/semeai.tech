@@ -1,14 +1,34 @@
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import test from "node:test";
+import test, { after } from "node:test";
 import { inspectRepository, resolveRepository } from "../app/repository.mjs";
 import { stableStringify, validateBenchmarkReceipt } from "../app/receipt.mjs";
 
 const PRODUCT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const ROOT = path.resolve(PRODUCT, "..", "..");
+const FIXTURE = fs.mkdtempSync(path.join(os.tmpdir(), "axiom-seed-test-"));
+fs.mkdirSync(path.join(FIXTURE, ".github", "workflows"), { recursive: true });
+fs.mkdirSync(path.join(FIXTURE, "test"), { recursive: true });
+fs.writeFileSync(path.join(FIXTURE, "README.md"), "# Local fixture\n");
+fs.writeFileSync(path.join(FIXTURE, "package.json"), '{"name":"axiom-seed-fixture"}\n');
+fs.writeFileSync(path.join(FIXTURE, "index.js"), "export const observed = true;\n");
+fs.writeFileSync(path.join(FIXTURE, "test", "fixture.test.js"), "// tracked test path\n");
+fs.writeFileSync(path.join(FIXTURE, ".github", "workflows", "verify.yml"), "name: verify\n");
+for (const args of [
+  ["init"],
+  ["config", "user.email", "axiom-seed@example.invalid"],
+  ["config", "user.name", "Axiom Seed Test"],
+  ["add", "."],
+  ["commit", "-m", "Create bounded fixture"],
+]) {
+  const result = spawnSync("git", args, { cwd: FIXTURE, encoding: "utf8", windowsHide: true, shell: false });
+  if (result.status !== 0) throw new Error(result.stderr || `git ${args[0]} failed`);
+}
+after(() => fs.rmSync(FIXTURE, { recursive: true, force: true }));
 
 function validReceipt(observation) {
   const payload = {
@@ -41,7 +61,7 @@ function validReceipt(observation) {
 }
 
 test("repository observation is bounded metadata", () => {
-  const root = resolveRepository(ROOT);
+  const root = resolveRepository(FIXTURE);
   const observation = inspectRepository(root);
   assert.equal(observation.schema, "semeai.axiom-seed.repository-observation.v0.1");
   assert.match(observation.repository.head, /^[a-f0-9]{40}$/);
@@ -53,7 +73,7 @@ test("repository observation is bounded metadata", () => {
 });
 
 test("real Benchmark receipt integrity is verified", () => {
-  const observation = inspectRepository(ROOT);
+  const observation = inspectRepository(FIXTURE);
   const receipt = validReceipt(observation);
   const verified = validateBenchmarkReceipt(receipt, observation.repository);
   assert.equal(verified.verified, true);
@@ -64,7 +84,7 @@ test("real Benchmark receipt integrity is verified", () => {
 });
 
 test("tampered, blocked, or invented Benchmark evidence is rejected", () => {
-  const observation = inspectRepository(ROOT);
+  const observation = inspectRepository(FIXTURE);
   const tampered = validReceipt(observation);
   tampered.total_score = 99;
   assert.throws(() => validateBenchmarkReceipt(tampered, observation.repository), /SHA-256 verification failed/);
@@ -91,8 +111,7 @@ test("shipped UI preserves local candidate and authority boundaries", () => {
 });
 
 test("accepted Axiom v2 atlas is packaged intact", () => {
-  const original = fs.readFileSync(path.join(ROOT, "assets", "pets", "axiom", "spritesheet.webp"));
   const packaged = fs.readFileSync(path.join(PRODUCT, "public", "axiom-spritesheet.webp"));
-  assert.equal(crypto.createHash("sha256").update(packaged).digest("hex"), crypto.createHash("sha256").update(original).digest("hex"));
+  assert.equal(crypto.createHash("sha256").update(packaged).digest("hex"), "26b0f128ab3f37463e12620bdcd582e87e2218229c1de7ab330bb9256076fcd1");
   assert.ok(packaged.length > 100_000);
 });
