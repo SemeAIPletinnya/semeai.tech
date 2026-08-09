@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <title>Axiom Seed · Local Repository Companion</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to repository continuity</a>
+    <div class="world" aria-hidden="true">
+      <div class="world__vault"></div>
+      <div class="world__horizon"></div>
+      <div class="world__trace world__trace--one"></div>
+      <div class="world__trace world__trace--two"></div>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#main" aria-label="Axiom Seed home">
+        <span class="brand__mark" aria-hidden="true"><i></i></span>
+        <span><b>AXIOM SEED</b><small>LOCAL REPOSITORY WITNESS / 0.1</small></span>
+      </a>
+      <p class="local-boundary"><i></i> LOOPBACK / <strong>127.0.0.1</strong></p>
+    </header>
+
+    <main id="main">
+      <section class="arrival" aria-labelledby="arrival-title">
+        <div class="arrival__copy">
+          <p class="index">01 / REPOSITORY-BORN CONTINUITY</p>
+          <h1 id="arrival-title">A world<br />learns its <em>shape.</em></h1>
+          <p class="lead">Axiom observes bounded Git evidence and remains beside the repository as it changes. No source contents leave this machine.</p>
+          <div class="state-line" aria-live="polite">
+            <span class="state-line__pulse"></span>
+            <span>CURRENT PRESENCE</span>
+            <strong id="semantic-state">CONNECTING</strong>
+          </div>
+        </div>
+
+        <div class="presence" data-state="RUNNING" aria-label="Axiom presence">
+          <div class="presence__architecture" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="presence__orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div id="axiom-sprite" class="presence__sprite" role="img" aria-label="Axiom, local repository witness"></div>
+          <div class="presence__identity">
+            <span>AXIOM / SEED 01</span>
+            <b>WITNESS ONLY</b>
+          </div>
+        </div>
+      </section>
+
+      <section class="repository" aria-labelledby="repository-title">
+        <header class="section-head">
+          <div><p class="index">02 / OBSERVED REPOSITORY</p><h2 id="repository-title">Continuity, not mythology.</h2></div>
+          <button id="refresh" class="quiet-action" type="button">Observe again <span aria-hidden="true">↻</span></button>
+        </header>
+        <div class="repository__name">
+          <span id="repo-host">LOCAL REPOSITORY</span>
+          <h3 id="repo-name">Resolving…</h3>
+          <p><code id="repo-branch">—</code><span></span><code id="repo-head">—</code></p>
+        </div>
+        <div class="repository__grid">
+          <article class="continuity-column">
+            <p class="label">COMMIT STRATA</p>
+            <ol id="commit-strata" class="strata"></ol>
+          </article>
+          <article class="observation-column">
+            <p class="label">BOUNDED OBSERVATION</p>
+            <dl class="facts">
+              <div><dt>Tracked paths</dt><dd id="tracked-files">—</dd></div>
+              <div><dt>Working tree</dt><dd id="working-tree">—</dd></div>
+              <div><dt>Last commit</dt><dd id="commit-time">—</dd></div>
+              <div><dt>Source ingestion</dt><dd>NO</dd></div>
+              <div><dt>Cloud upload</dt><dd>NO</dd></div>
+            </dl>
+          </article>
+          <article class="signal-column">
+            <p class="label">VISIBLE SIGNALS</p>
+            <div id="signal-ledger" class="signal-ledger"></div>
+            <div id="languages" class="languages"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="evidence" aria-labelledby="evidence-title">
+        <div class="evidence__copy">
+          <p class="index">03 / REAL BENCHMARK RECEIPT</p>
+          <h2 id="evidence-title">Evidence enters.<br />A score is never invented.</h2>
+          <p>Import a receipt downloaded from the real SemeAI Benchmark. Axiom validates its schema and SHA-256 before the result can inhabit this world.</p>
+          <label class="file-action" for="receipt-file">Import receipt JSON <span aria-hidden="true">＋</span></label>
+          <input id="receipt-file" type="file" accept="application/json,.json" />
+          <p id="receipt-error" class="operation-error" role="alert" hidden></p>
+        </div>
+        <div id="receipt-empty" class="receipt-empty">
+          <div aria-hidden="true"><i></i><i></i><i></i></div>
+          <p>NO VERIFIED RECEIPT</p>
+          <span>Score withheld until evidence arrives.</span>
+        </div>
+        <div id="receipt-result" class="receipt-result" hidden>
+          <div class="receipt-result__score"><span>VERIFIED SCORE</span><strong id="receipt-score">—</strong><small>/ 100</small></div>
+          <dl>
+            <div><dt>Presentation</dt><dd id="receipt-decision">—</dd></div>
+            <div><dt>Repository</dt><dd id="receipt-repository">—</dd></div>
+            <div><dt>Commit</dt><dd id="receipt-commit">—</dd></div>
+            <div><dt>Integrity</dt><dd id="receipt-hash">—</dd></div>
+          </dl>
+          <p id="receipt-match" class="receipt-result__match"></p>
+        </div>
+      </section>
+
+      <section class="candidate" aria-labelledby="candidate-title">
+        <div>
+          <p class="index">04 / OPTIONAL LOCAL COGNITION</p>
+          <h2 id="candidate-title">Ask locally.<br />Keep authority separate.</h2>
+        </div>
+        <form id="candidate-form" class="candidate__form">
+          <label for="question">Question about the observed metadata</label>
+          <div><input id="question" name="question" maxlength="500" autocomplete="off" placeholder="What changed in this repository?" /><button type="submit">Generate candidate</button></div>
+          <p id="provider-boundary">Checking local provider…</p>
+        </form>
+        <article id="candidate-result" class="candidate__result" hidden>
+          <p>LOCAL CANDIDATE / NOT RELEASED</p>
+          <pre id="candidate-text"></pre>
+          <small>Gate has not evaluated this output. It is not persisted.</small>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <p><span>AXIOM</span> witnesses continuity.</p>
+      <p><span>GATE</span> controls release.</p>
+      <p>NO DURABLE MEMORY / NO CLOUD UPLOAD / NO AUTHORITY TRANSFER</p>
+    </footer>
+
+    <noscript><p class="noscript">Axiom Seed needs JavaScript to render local repository observations. No repository data has been exposed.</p></noscript>
+    <script type="module" src="/app.mjs"></script>
+  </body>
+</html>

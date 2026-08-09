@@ -1,0 +1,14 @@
+{
+  "name": "@semeai/axiom-seed",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first SemeAI repository companion and continuity witness.",
+  "type": "module",
+  "scripts": {
+    "start": "node app/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
