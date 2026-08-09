@@ -52,9 +52,20 @@
       summaryI18n: "shell.route.genesis.summary",
     },
     {
+      key: "system",
+      href: "/system/",
+      number: "05",
+      title: "System Atlas",
+      titleI18n: "shell.nav.system",
+      role: "Atlas",
+      roleI18n: "shell.system.atlas.role",
+      summary: "One product model, real lifecycle states",
+      summaryI18n: "shell.system.atlas.summary",
+    },
+    {
       key: "book",
       href: "/book/",
-      number: "05",
+      number: "06",
       title: "Book",
       titleI18n: "shell.nav.book",
       role: "Method",
@@ -65,7 +76,7 @@
     {
       key: "research",
       href: "/research.html",
-      number: "06",
+      number: "07",
       title: "Research",
       titleI18n: "shell.nav.research",
       role: "Boundary",
@@ -89,6 +100,7 @@
     if (path === "/account/" || path.endsWith("/account/index.html") || path.endsWith("/account.html")) return "account";
     if (path.includes("/skills/")) return "skills";
     if (path.includes("/roadmap/")) return "roadmap";
+    if (path === "/system/" || path.endsWith("/system/index.html")) return "system";
     if (path === "/" || (path.endsWith("/index.html") && !path.includes("/book/") && !path.includes("/genesis/") && !path.includes("/benchmark/"))) return "home";
     if (path.includes("/benchmark/")) return "benchmark";
     if (path.includes("/genesis/")) return "genesis";
@@ -201,34 +213,41 @@
   }
 
   function resourceGroups() {
+    const privateRoute = {
+      ...privateEntryRoute(),
+      role: "Private product",
+      summary: "Identity, RLS, Workspace, and Axiom Seed",
+    };
     return [
       {
-        key: "proof",
-        label: "Proof",
-        i18n: "shell.resources.proof",
+        key: "product",
+        label: "Product world",
+        i18n: "shell.system.productWorld",
         routes: [
-          { key: "gate", i18n: "shell.nav.gate", label: "Live Gate", href: "/gate.html", role: "Public proof", summary: "SHOW / REVIEW / BLOCK and receipts" },
-          { key: "benchmark", i18n: "shell.nav.benchmark", label: "Benchmark", href: "/benchmark/", role: "Public proof", summary: "Bounded repository evidence" },
+          { key: "system", i18n: "shell.nav.system", label: "System Atlas", href: "/system/", role: "Product model", roleI18n: "shell.system.atlas.role", summary: "Current, local, candidate, and held forms", summaryI18n: "shell.system.atlas.summary" },
+          { key: "pilot", i18n: "shell.nav.pilot", label: "Gate Technical Pilot", href: "/pilots/support.html", role: "Working entry", summary: "One bounded release-control workflow" },
+          privateRoute,
+        ],
+      },
+      {
+        key: "evidence",
+        label: "Evidence and continuity",
+        i18n: "shell.system.evidenceContinuity",
+        routes: [
+          { key: "benchmark", i18n: "shell.nav.benchmark", label: "Benchmark", href: "/benchmark/", role: "Instrument", summary: "Seven bounded repository signals" },
+          { key: "genesis", i18n: "shell.nav.genesis", label: "Genesis", href: "/genesis/", role: "History", summary: "Admitted chronology" },
           { key: "research", i18n: "shell.nav.research", label: "Research", href: "/research.html", role: "Boundaries", summary: "Evidence and claim limits" },
         ],
       },
       {
         key: "method",
-        label: "Method and history",
-        i18n: "shell.resources.method",
+        label: "Method and future",
+        i18n: "shell.system.methodFuture",
         routes: [
-          { key: "genesis", i18n: "shell.nav.genesis", label: "Genesis", href: "/genesis/", role: "History", summary: "Admitted chronology" },
           { key: "book", i18n: "shell.nav.book", label: "Engineering Book", href: "/book/", role: "Method", summary: "Architecture and rationale" },
           { key: "roadmap", i18n: "shell.footer.roadmap", label: "Product Roadmap", href: "/roadmap/", role: "Plan", summary: "Working, held, and future" },
+          { key: "skills", i18n: "shell.footer.skills", label: "Skill Forge", href: "/skills/", role: "Candidates", summary: "Two in review; zero admitted" },
           { key: "github", label: "GitHub", href: "https://github.com/SemeAIPletinnya", role: "Implementation", summary: "Public repositories" },
-        ],
-      },
-      {
-        key: "access",
-        label: "Approved access",
-        i18n: "shell.resources.access",
-        routes: [
-          { ...privateEntryRoute(), role: "Private beta", summary: "Approved-pilot access only" },
         ],
       },
     ];
@@ -362,14 +381,14 @@
       class: "nav-link system-map-trigger",
       "aria-expanded": "false",
       "aria-controls": "site-system-map",
-      "aria-label": t("shell.resources.aria", "Open SemeAI resources"),
-      "data-i18n-aria": "shell.resources.aria",
+      "aria-label": t("shell.system.aria", "Open SemeAI system"),
+      "data-i18n-aria": "shell.system.aria",
     });
     trigger.append(
       element(
         "span",
-        { "data-i18n": "shell.nav.resources" },
-        t("shell.nav.resources", "Resources"),
+        { "data-i18n": "shell.nav.system" },
+        t("shell.nav.system", "System"),
       ),
       element("span", { class: "nav-chevron", "aria-hidden": "true" }, "⌄"),
     );
@@ -379,8 +398,8 @@
       id: "site-system-map",
       role: "group",
       hidden: "",
-      "aria-label": t("shell.resources.aria", "SemeAI resources"),
-      "data-i18n-aria": "shell.resources.aria",
+      "aria-label": t("shell.system.aria", "SemeAI system"),
+      "data-i18n-aria": "shell.system.aria",
     });
     const coreKeys = new Set(["gate", "benchmark", "genesis"]);
     resourceGroups().forEach((group) => {
@@ -541,17 +560,17 @@
 
     const mobileSystem = element("nav", {
       class: "mobile-section mobile-section--system",
-      "aria-label": t("shell.resources.aria", "SemeAI resources"),
-      "data-i18n-aria": "shell.resources.aria",
+      "aria-label": t("shell.system.aria", "SemeAI system"),
+      "data-i18n-aria": "shell.system.aria",
     });
     mobileSystem.append(
       element(
         "span",
         {
           class: "mobile-section-title",
-          "data-i18n": "shell.nav.resources",
+          "data-i18n": "shell.nav.system",
         },
-        t("shell.nav.resources", "Resources"),
+        t("shell.nav.system", "System"),
       ),
     );
     const cinematicCoreKeys = new Set(["gate", "benchmark", "genesis"]);
@@ -605,6 +624,7 @@
     grid.append(
       identity,
       footerColumn("shell.footer.productColumn", "Product", [
+        { label: "System Atlas", i18n: "shell.nav.system", href: "/system/" },
         { label: "SemeAI Gate", i18n: "shell.footer.gate", href: "/gate.html" },
         { label: "Live Gate", i18n: "shell.footer.gateDemo", href: "https://gate.semeai.tech/" },
         { label: "Gate Pilot", i18n: "shell.footer.pilot", href: "/#pilot" },

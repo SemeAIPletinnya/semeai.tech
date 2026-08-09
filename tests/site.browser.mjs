@@ -13,6 +13,7 @@ const requireFromTest = createRequire(import.meta.url);
 
 const ROUTES = [
   "/",
+  "/system/",
   "/genesis/",
   "/genesis/archive/v02/",
   "/gate.html",
@@ -771,14 +772,16 @@ async function validatePublicRouteContext(browser, origin, tailwindRuntime) {
 async function validateSystemMap(browser, origin, tailwindRuntime) {
   {
     const expectedHrefs = [
-      "/gate.html",
+      "/system/",
+      "/pilots/support.html",
+      "/account/",
       "/benchmark/",
-      "/research.html",
       "/genesis/",
+      "/research.html",
       "/book/",
       "/roadmap/",
+      "/skills/",
       "https://github.com/SemeAIPletinnya",
-      "/account/",
     ];
     const desktopContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: "en-US" });
     const desktopPage = await desktopContext.newPage();
@@ -786,7 +789,7 @@ async function validateSystemMap(browser, origin, tailwindRuntime) {
     await wirePage(desktopPage, tailwindRuntime, desktopErrors);
     await loadRoute(desktopPage, origin, "/skills/");
     let trigger = desktopPage.locator(".system-map-trigger:visible");
-    assert.equal((await trigger.textContent()).trim().startsWith("Resources"), true);
+    assert.equal((await trigger.textContent()).trim().startsWith("System"), true);
     await trigger.focus();
     await desktopPage.keyboard.press("ArrowDown");
     const panel = desktopPage.locator(".system-map-panel:visible");
@@ -799,12 +802,12 @@ async function validateSystemMap(browser, origin, tailwindRuntime) {
     assert.equal(await trigger.getAttribute("aria-expanded"), "false");
     await desktopPage.locator('[data-lang="uk"]:visible').first().click();
     trigger = desktopPage.locator(".system-map-trigger:visible");
-    assert.equal((await trigger.textContent()).trim().startsWith("Ресурси"), true);
-    assert.equal(await trigger.getAttribute("aria-label"), "Відкрити ресурси SemeAI");
+    assert.equal((await trigger.textContent()).trim().startsWith("Система"), true);
+    assert.equal(await trigger.getAttribute("aria-label"), "Відкрити систему SemeAI");
     await desktopPage.locator('[data-lang="ru"]:visible').first().click();
     trigger = desktopPage.locator(".system-map-trigger:visible");
-    assert.equal((await trigger.textContent()).trim().startsWith("Ресурсы"), true);
-    assert.equal(await trigger.getAttribute("aria-label"), "Открыть ресурсы SemeAI");
+    assert.equal((await trigger.textContent()).trim().startsWith("Система"), true);
+    assert.equal(await trigger.getAttribute("aria-label"), "Открыть систему SemeAI");
     assert.deepEqual(desktopErrors, []);
     await desktopContext.close();
 
