@@ -584,7 +584,7 @@ body.identity-route.private-world-route::before {
 
 .workspace-private-world .workspace-quick-grid {
   position: relative;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.12fr .94fr .94fr;
   gap: clamp(1.5rem, 4vw, 5rem);
   margin-top: 1rem;
   border: 0;
@@ -637,8 +637,16 @@ body.identity-route.private-world-route::before {
 
 .workspace-private-world .workspace-quick-grid strong {
   max-width: 10ch;
-  font-size: clamp(2.5rem, 4vw, 4.8rem);
+  font-size: clamp(2.1rem, 3.2vw, 4rem);
 }
+
+.workspace-private-world .workspace-quick-grid .workspace-mission-entry::before {
+  background: linear-gradient(var(--private-gold), transparent 62%);
+  transform: scaleY(.42);
+}
+
+.workspace-private-world .workspace-quick-grid .workspace-mission-entry strong,
+.workspace-private-world .workspace-quick-grid .workspace-mission-entry b { color: var(--private-gold); }
 
 .workspace-route-note {
   grid-column: 1 / -1;

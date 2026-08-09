@@ -88,6 +88,17 @@
       "non_claim": "No private activity, memory, or evidence persistence is shown without a real contract."
     },
     {
+      "id": "mission-control",
+      "place": "private",
+      "name": "Mission Control V1",
+      "lifecycle": "PRIVATE_NOW",
+      "availability": "production_identity_and_gate_session_required",
+      "action": "/account/?next=/mission/",
+      "proof": ["/mission/", "/MISSION_CONTROL_V1_ARCHITECTURE.md", "/docs/runtime_decision_contract.md"],
+      "authority_boundary": "Mission Control orchestrates the real Benchmark and Gate; it never scores, decides, executes, or upgrades authority.",
+      "non_claim": "Browser continuity is session-only and is not a signed, account-synchronized, release, or execution receipt."
+    },
+    {
       "id": "axiom-seed",
       "place": "private",
       "name": "Axiom Seed 0.1",

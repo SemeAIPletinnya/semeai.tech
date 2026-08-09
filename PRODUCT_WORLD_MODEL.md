@@ -53,6 +53,7 @@ No arrow moves Gate authority upstream. Axiom witnesses transitions but never au
 | SemeAI Gate Technical Pilot | Production entry | Add release control to one bounded AI workflow | Working Gate contract and live API; no universal safety claim |
 | Repository Evidence Benchmark | Public now | Inspect seven bounded visible repository signals and receive a local receipt | Score is repository evidence presentation, not quality or security certification |
 | SemeAI Private Workspace | Production, approved access | Establish stable identity and a governed private context | No invented private activity or persistence |
+| Mission Control V1 | Production, approved access + Gate session | Join a real Benchmark receipt to an exact production Gate decision and browser-session continuity link | Orchestration only; session continuity is not a signed, synchronized, release, or execution receipt |
 | Axiom Seed | Downloadable now | Give a local repository a continuity witness and validate a real Benchmark receipt | Loopback-only; no release authority, cloud upload, or durable memory |
 | SemeAI Local Continuity Studio | Locally verified, operator-held | Work with local evidence, memory, timeline, graph, Gate, and receipts in one runtime | Not represented as a public installer until packaging admission exists |
 | Genesis + Book + Research | Public evidence | Inspect history, method, experiments, and limits | Evidence and documentation, not a second runtime |

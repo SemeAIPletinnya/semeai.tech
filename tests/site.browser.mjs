@@ -26,6 +26,7 @@ const ROUTES = [
   "/dashboard.html",
   "/account/",
   "/workspace/",
+  "/mission/",
   "/crm/",
   "/account.html",
 ];
@@ -205,7 +206,7 @@ async function closeServer(server) {
 }
 
 function expectedPath(route) {
-  if (route === "/account.html" || route === "/workspace/" || route === "/crm/") return "/account/";
+  if (route === "/account.html" || route === "/workspace/" || route === "/mission/" || route === "/crm/") return "/account/";
   return route;
 }
 
@@ -374,7 +375,7 @@ async function loadRoute(page, origin, route) {
     waitUntil: "load",
     timeout: 15_000,
   });
-  if (route === "/account.html" || route === "/workspace/" || route === "/crm/") {
+  if (route === "/account.html" || route === "/workspace/" || route === "/mission/" || route === "/crm/") {
     await page.waitForURL(/\/account\/(?:\?|$)/, { timeout: 3_000 });
   }
   await page.waitForTimeout(route === "/" ? 120 : 70);
@@ -775,6 +776,7 @@ async function validateSystemMap(browser, origin, tailwindRuntime) {
       "/system/",
       "/pilots/support.html",
       "/account/",
+      "/mission/",
       "/benchmark/",
       "/genesis/",
       "/research.html",
