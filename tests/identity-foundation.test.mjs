@@ -42,10 +42,10 @@ assert.match(runtime, /admin_memberships/);
 assert.ok(runtime.indexOf("const membership = await") < runtime.indexOf("const registrationResult = await"), "CRM membership must be checked before registration query");
 assert.doesNotMatch(runtime, /service[_-]?role|provider_token|provider_refresh_token|localStorage/i);
 
-assert.equal(config.includes('supabaseUrl: ""'), true);
-assert.equal(config.includes('supabasePublishableKey: ""'), true);
-assert.equal(config.includes("enabled: false"), true);
-assert.doesNotMatch(config, /sb_secret_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9_-]{30,}/);
+assert.match(config, /supabaseUrl:\s*"https:\/\/zzeekfnppjphsvsxcvmg\.supabase\.co"/);
+assert.match(config, /supabasePublishableKey:\s*"sb_publishable_[A-Za-z0-9_-]{20,}"/);
+assert.match(config, /enabled:\s*true/);
+assert.doesNotMatch(config, /sb_secret_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9_-]{30,}/i);
 
 for (const table of ["profiles", "linked_identities", "registrations", "admin_memberships"]) {
   assert.match(migration, new RegExp(`alter table public\\.${table} enable row level security`, "i"));

@@ -1103,7 +1103,7 @@ async function validateAccountWorkspaceFoundation(browser, origin) {
   const results = [];
 
   // Identity V1 has dedicated mocked-provider/session/RLS coverage in
-  // identity.browser.mjs. The cross-route suite keeps only no-configuration,
+  // identity.browser.mjs. The cross-route suite keeps production configuration,
   // compatibility redirect, mobile overflow, and private-first-render checks.
   for (const viewport of [
     { width: 390, height: 844 },
@@ -1115,14 +1115,15 @@ async function validateAccountWorkspaceFoundation(browser, origin) {
     page.on("pageerror", (error) => errors.push(`pageerror ${error.message}`));
     page.on("console", (message) => { if (message.type() === "error") errors.push(`console ${message.text()}`); });
     await page.goto(`${origin}/account/?lang=en`, { waitUntil: "load" });
-    await page.locator("#identity-unconfigured:not([hidden])").waitFor();
+    await page.locator("#identity-signed-out:not([hidden])").waitFor();
+    assert.equal(await page.locator("#identity-unconfigured:not([hidden])").count(), 0);
     assert.equal(await page.locator('[data-identity-provider="google"]').count(), 1);
     assert.equal(await page.locator('[data-identity-provider="github"]').count(), 1);
     assert.equal(await page.locator('input[type="password"]').count(), 0);
     assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"), "noindex,nofollow,noarchive");
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 2), false);
     assert.deepEqual(errors, []);
-    results.push(`identity configuration boundary ${viewport.width}x${viewport.height}`);
+    results.push(`identity production provider boundary ${viewport.width}x${viewport.height}`);
     await context.close();
   }
 
@@ -1130,7 +1131,7 @@ async function validateAccountWorkspaceFoundation(browser, origin) {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const page = await context.newPage();
     await page.goto(`${origin}/workspace/`, { waitUntil: "load" });
-    await page.waitForURL(/\/account\/\?next=%2Fworkspace%2F&reason=identity_configuration/, { timeout: 3_000 });
+    await page.waitForURL(/\/account\/\?next=%2Fworkspace%2F&reason=auth_required/, { timeout: 3_000 });
     assert.equal(await page.locator("#workspace-private:not([hidden])").count(), 0);
     results.push("workspace private-first redirect");
     await context.close();
@@ -1141,7 +1142,7 @@ async function validateAccountWorkspaceFoundation(browser, origin) {
     const page = await context.newPage();
     await page.goto(`${origin}/account.html?lang=uk#legacy=preserved`, { waitUntil: "load" });
     await page.waitForURL(/\/account\/\?lang=uk#legacy=preserved/, { timeout: 3_000 });
-    await page.locator("#identity-unconfigured:not([hidden])").waitFor();
+    await page.locator("#identity-signed-out:not([hidden])").waitFor();
     results.push("legacy account redirect preservation");
     await context.close();
   }

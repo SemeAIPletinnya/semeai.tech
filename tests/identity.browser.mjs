@@ -191,9 +191,11 @@ async function run() {
     {
       const { context, page } = await newPage(browser, null);
       await page.goto(`${origin}/account/`, { waitUntil: "networkidle" });
-      await page.waitForSelector("#identity-unconfigured:not([hidden])");
-      assert.equal(await page.locator("#identity-signed-out:not([hidden])").count(), 0);
-      await capture(page, "provider-configuration-boundary");
+      await page.waitForSelector("#identity-signed-out:not([hidden])");
+      assert.equal(await page.locator("#identity-unconfigured:not([hidden])").count(), 0);
+      assert.equal(await page.locator('[data-identity-provider="google"]').count(), 1);
+      assert.equal(await page.locator('[data-identity-provider="github"]').count(), 1);
+      await capture(page, "production-provider-boundary");
       await context.close();
     }
 
