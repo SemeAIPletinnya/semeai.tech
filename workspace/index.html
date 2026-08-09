@@ -15,10 +15,17 @@
     <link rel="stylesheet" href="/assets/css/brand.css?v=20260726b" />
     <link rel="stylesheet" href="/assets/css/site.css?v=20260808-production" />
     <link rel="stylesheet" href="/assets/css/identity.css?v=20260808-identity-v1" />
+    <link rel="stylesheet" href="/assets/css/private-world.css?v=20260809-reference-pass" />
   </head>
-  <body class="identity-route workspace-identity-route" data-identity-route="workspace">
+  <body class="identity-route workspace-identity-route private-world-route workspace-private-world" data-identity-route="workspace">
     <a class="skip-link" href="#workspace-private">Skip to workspace</a>
-    <div class="identity-atmosphere" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="private-world-canvas" aria-hidden="true">
+      <div class="world-canyon world-canyon--left"></div>
+      <div class="world-canyon world-canyon--right"></div>
+      <div class="world-monolith"><i></i><i></i><i></i></div>
+      <div class="world-horizon"></div>
+      <div class="world-drift"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
 
     <div id="identity-restoring" class="private-route-state is-visible" role="status" aria-live="polite">
       <span class="identity-orbit" aria-hidden="true"></span>
@@ -47,7 +54,7 @@
 
       <main class="private-workspace-main">
         <section class="workspace-identity-hero">
-          <div>
+          <div class="workspace-arrival">
             <p class="identity-kicker" data-identity-i18n="workspace.kicker">PRIVATE WORKSPACE / V1</p>
             <p class="workspace-status"><span></span><b data-identity-i18n="workspace.ready">Workspace ready.</b></p>
             <h1><span data-identity-i18n="workspace.welcome">Welcome</span>, <strong id="workspace-display-name">—</strong></h1>
@@ -57,11 +64,34 @@
             <span data-identity-i18n="workspace.private">Private</span>
             <dl><div><dt data-identity-i18n="workspace.signedWith">Signed in with</dt><dd id="workspace-providers">—</dd></div><div><dt>SEMEAI USER</dt><dd id="workspace-user-id">—</dd></div></dl>
           </div>
+          <aside class="workspace-witness-stage" aria-label="Axiom continuity witness">
+            <img src="/assets/brand/axiom-witness.svg" alt="" />
+            <p class="witness-presence-copy"><span>AXIOM / WITNESS / CONTINUITY</span><b aria-hidden="true"></b></p>
+          </aside>
         </section>
 
         <section class="workspace-quick-grid" aria-label="Quick actions">
           <a href="/gate.html"><span>01 / LIVE AUTHORITY</span><strong data-identity-i18n="workspace.gate">Run Gate</strong><b aria-hidden="true">→</b></a>
           <a href="/benchmark/"><span>02 / REAL EVIDENCE</span><strong data-identity-i18n="workspace.benchmark">Benchmark repository</strong><b aria-hidden="true">→</b></a>
+        </section>
+
+        <section class="workspace-seed" aria-labelledby="workspace-seed-title">
+          <div class="workspace-seed-copy">
+            <p class="identity-index" data-identity-i18n="workspace.seed.index">03 / LOCAL REPOSITORY COMPANION</p>
+            <h2 id="workspace-seed-title" data-identity-i18n="workspace.seed.title">Hatch Axiom beside your repository.</h2>
+            <p data-identity-i18n="workspace.seed.body">A local-first witness that reads bounded Git metadata, validates real Benchmark receipts, and never becomes release authority.</p>
+            <div class="workspace-seed-facts" aria-label="Axiom Seed boundaries"><span>127.0.0.1 ONLY</span><span>READ-ONLY V1</span><span>NO CLOUD UPLOAD</span></div>
+            <a class="workspace-seed-download" href="/downloads/axiom-seed-windows.zip" download="SemeAI-Axiom-Seed-0.1-Windows.zip">
+              <span><small data-identity-i18n="workspace.seed.downloadLabel">WINDOWS / NODE 20+</small><strong data-identity-i18n="workspace.seed.download">Download Axiom Seed</strong></span><b aria-hidden="true">↓</b>
+            </a>
+            <p class="workspace-seed-truth" data-identity-i18n="workspace.seed.truth">The package contains no account data or credentials. Local Ollama is optional and disabled by default.</p>
+          </div>
+          <aside class="workspace-seed-stage" aria-label="Axiom Seed local witness preview">
+            <div class="seed-architecture" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="seed-orbit" aria-hidden="true"><i></i><i></i></div>
+            <div class="seed-sprite" role="img" aria-label="Axiom Seed, repository continuity witness"></div>
+            <p><span>AXIOM / SEED 01</span><b>WITNESS ONLY</b></p>
+          </aside>
         </section>
 
         <div class="workspace-lower-grid">
@@ -70,10 +100,11 @@
             <h2 data-identity-i18n="workspace.empty.title">No private history yet.</h2>
             <p data-identity-i18n="workspace.empty.body">Recent Gate runs, receipts, benchmarks, and saved evidence will appear only after real persistence contracts exist.</p>
             <small data-identity-i18n="workspace.empty.truth">No example activity has been fabricated.</small>
+            <div class="archive-reconstruction" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             <div class="empty-tracks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           </section>
           <aside class="workspace-axiom-state">
-            <div class="axiom-continuity-mark" aria-hidden="true"><span></span><i></i></div>
+            <div class="continuity-axis" aria-hidden="true"><span></span><i></i></div>
             <p class="identity-index" data-identity-i18n="workspace.axiom">AXIOM / CONTINUITY</p>
             <h2 data-identity-i18n="workspace.ready">Workspace ready.</h2>
             <p data-identity-i18n="workspace.axiom.body">Witnessing an authenticated session. Axiom is not authentication, authorization, or Gate authority.</p>
@@ -85,6 +116,7 @@
     <noscript><div class="identity-noscript"><h1>Private identity requires JavaScript.</h1><p>No private workspace data was loaded.</p></div></noscript>
     <script src="/assets/js/i18n.js?v=20260724a"></script>
     <script src="/assets/js/identity-config.js?v=20260808-identity-v1"></script>
+    <script type="module" src="/assets/js/private-world.mjs?v=20260809-reference-pass"></script>
     <script type="module" src="/assets/js/identity-app.mjs?v=20260808-identity-v1"></script>
   </body>
 </html>

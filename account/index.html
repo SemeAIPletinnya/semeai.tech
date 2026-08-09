@@ -15,10 +15,17 @@
     <link rel="stylesheet" href="/assets/css/brand.css?v=20260726b" />
     <link rel="stylesheet" href="/assets/css/site.css?v=20260808-production" />
     <link rel="stylesheet" href="/assets/css/identity.css?v=20260808-identity-v1" />
+    <link rel="stylesheet" href="/assets/css/private-world.css?v=20260809-reference-pass" />
   </head>
-  <body class="mode-evidence identity-route" data-product-route="account" data-identity-route="account" data-semeai-custom-bg>
+  <body class="mode-evidence identity-route private-world-route account-private-world" data-product-route="account" data-identity-route="account" data-semeai-custom-bg>
     <a class="skip-link" href="#identity-main" data-identity-i18n="identity.skip">Skip to identity access</a>
-    <div class="identity-atmosphere" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="private-world-canvas" aria-hidden="true">
+      <div class="world-canyon world-canyon--left"></div>
+      <div class="world-canyon world-canyon--right"></div>
+      <div class="world-monolith"><i></i><i></i><i></i></div>
+      <div class="world-horizon"></div>
+      <div class="world-drift"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
 
     <div class="content identity-content">
       <div data-semeai-nav></div>
@@ -92,7 +99,10 @@
           </section>
 
           <aside class="identity-boundary" aria-labelledby="identity-boundary-title">
-            <div class="identity-boundary-visual" aria-hidden="true"><span></span><i></i><b></b></div>
+            <div class="identity-witness" aria-hidden="true">
+              <span class="identity-witness-line"></span>
+              <img src="/assets/brand/axiom-witness.svg" alt="" />
+            </div>
             <p class="identity-index" data-identity-i18n="identity.boundary.index">PRODUCT BOUNDARY</p>
             <h2 id="identity-boundary-title" data-identity-i18n="identity.boundary.title">Identity grants access, never release.</h2>
             <p data-identity-i18n="identity.boundary.body">Authentication answers who entered. Authorization controls private data. The Gate alone decides whether a candidate may be released.</p>
@@ -112,6 +122,7 @@
     <script src="/assets/js/i18n-arch.js?v=20260808-production"></script>
     <script src="/assets/js/site-shell.js?v=20260808-identity-v1"></script>
     <script src="/assets/js/identity-config.js?v=20260808-identity-v1"></script>
+    <script type="module" src="/assets/js/private-world.mjs?v=20260809-reference-pass"></script>
     <script type="module" src="/assets/js/identity-app.mjs?v=20260808-identity-v1"></script>
   </body>
 </html>
