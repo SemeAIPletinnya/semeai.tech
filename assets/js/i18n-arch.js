@@ -2676,7 +2676,49 @@
     }
   };
 
-  ["en", "uk", "ru"].forEach((lang) => Object.assign(arch[lang], commercial[lang], productionV2[lang]));
+  const productWorldCopy = {
+    en: {
+      "shell.nav.system": "System",
+      "shell.system.aria": "Open the SemeAI system",
+      "shell.system.productWorld": "Product world",
+      "shell.system.evidenceContinuity": "Evidence and continuity",
+      "shell.system.methodFuture": "Method and future",
+      "shell.system.atlas.role": "Atlas",
+      "shell.system.atlas.summary": "One product model, real lifecycle states",
+      "v2.field.systemIndex": "SYSTEM ATLAS / PRODUCT TRUTH",
+      "v2.field.systemTitle": "One system. Five distinct forms of truth.",
+      "v2.field.systemBody": "See what is public now, private now, locally verified, in review, or intentionally held — and which authority each form actually has.",
+      "v2.field.systemCta": "Traverse the System Atlas"
+    },
+    uk: {
+      "shell.nav.system": "Система",
+      "shell.system.aria": "Відкрити систему SemeAI",
+      "shell.system.productWorld": "Світ продукту",
+      "shell.system.evidenceContinuity": "Докази та безперервність",
+      "shell.system.methodFuture": "Метод і майбутнє",
+      "shell.system.atlas.role": "Атлас",
+      "shell.system.atlas.summary": "Одна модель продукту, реальні lifecycle-стани",
+      "v2.field.systemIndex": "АТЛАС СИСТЕМИ / ПРАВДА ПРОДУКТУ",
+      "v2.field.systemTitle": "Одна система. П’ять різних форм істини.",
+      "v2.field.systemBody": "Побачте, що вже публічне, приватне, локально перевірене, перебуває на review або навмисно утримане — і яку реальну владу має кожна форма.",
+      "v2.field.systemCta": "Пройти крізь Атлас системи"
+    },
+    ru: {
+      "shell.nav.system": "Система",
+      "shell.system.aria": "Открыть систему SemeAI",
+      "shell.system.productWorld": "Мир продукта",
+      "shell.system.evidenceContinuity": "Доказательства и непрерывность",
+      "shell.system.methodFuture": "Метод и будущее",
+      "shell.system.atlas.role": "Атлас",
+      "shell.system.atlas.summary": "Одна модель продукта, реальные lifecycle-состояния",
+      "v2.field.systemIndex": "АТЛАС СИСТЕМЫ / ПРАВДА ПРОДУКТА",
+      "v2.field.systemTitle": "Одна система. Пять разных форм истины.",
+      "v2.field.systemBody": "Увидьте, что уже публично, приватно, локально проверено, находится на review или намеренно удержано — и какую реальную власть имеет каждая форма.",
+      "v2.field.systemCta": "Пройти через Атлас системы"
+    }
+  };
+
+  ["en", "uk", "ru"].forEach((lang) => Object.assign(arch[lang], commercial[lang], productionV2[lang], productWorldCopy[lang]));
 
   function merge() {
     const api = window.SemeAI_I18n;

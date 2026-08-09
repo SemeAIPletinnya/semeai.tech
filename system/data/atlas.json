@@ -1,0 +1,170 @@
+{
+  "schema": "semeai.product-world.atlas.v1",
+  "captured_at": "2026-08-09T00:00:00Z",
+  "production_baseline": "47681e898a63396a916d1388ebc67105fc8c4773",
+  "product_model": "GOVERNED_CONTINUITY_SYSTEM",
+  "claim_boundary": "SemeAI does not create or prove AGI. It supplies governed context admission, evidence lineage, independent release control, linked receipts, and inspectable continuity around intelligent work.",
+  "runtime_states": ["PROCEED", "NEEDS_REVIEW", "SILENCE"],
+  "presentation_states": ["SHOW", "REVIEW", "BLOCK"],
+  "places": [
+    {
+      "id": "field",
+      "index": "01",
+      "name": "Release Field",
+      "role": "PUBLIC_ORIENTATION",
+      "authority": "NONE",
+      "route": "/",
+      "summary": "The thesis, concrete entry paths, and the boundary between possibility and authority."
+    },
+    {
+      "id": "gate",
+      "index": "02",
+      "name": "Gate Chamber",
+      "role": "RELEASE_AUTHORITY",
+      "authority": "SAC_POR_GATE",
+      "route": "/gate.html",
+      "summary": "The real post-generation decision boundary and its retained decision trace."
+    },
+    {
+      "id": "evidence",
+      "index": "03",
+      "name": "Evidence Observatory",
+      "role": "BOUNDED_PUBLIC_INSTRUMENT",
+      "authority": "BENCHMARK_PRESENTATION_GATE_ONLY",
+      "route": "/benchmark/",
+      "summary": "Seven visible repository signals assemble into a bounded result and local presentation receipt."
+    },
+    {
+      "id": "archive",
+      "index": "04",
+      "name": "Continuity Archive",
+      "role": "ADMITTED_HISTORY_AND_METHOD",
+      "authority": "HISTORICAL_ADMISSION_ONLY",
+      "route": "/genesis/",
+      "summary": "Admitted chronology, engineering method, public evidence, and explicit claim limits."
+    },
+    {
+      "id": "private",
+      "index": "05",
+      "name": "Private / Local World",
+      "role": "GOVERNED_CONTEXT",
+      "authority": "IDENTITY_AND_RLS_FOR_ACCESS_ONLY",
+      "route": "/account/",
+      "summary": "Stable identity, private context, local evidence work, and Axiom embodiment without release authority."
+    }
+  ],
+  "forms": [
+    {
+      "id": "gate-pilot",
+      "place": "gate",
+      "name": "Gate Technical Pilot",
+      "lifecycle": "PUBLIC_NOW",
+      "availability": "production",
+      "action": "/pilots/support.html",
+      "proof": ["/gate.html", "https://gate.semeai.tech/"],
+      "authority_boundary": "Only the real Gate decides release in its governed runtime.",
+      "non_claim": "Not a universal safety, truth, compliance, or model-improvement guarantee."
+    },
+    {
+      "id": "repository-benchmark",
+      "place": "evidence",
+      "name": "Repository Evidence Benchmark",
+      "lifecycle": "PUBLIC_NOW",
+      "availability": "production",
+      "action": "/benchmark/",
+      "proof": ["/benchmark/tests/README.md", "/research.html"],
+      "authority_boundary": "SHOW / REVIEW / BLOCK controls presentation only and does not replace SaC/PoR.",
+      "non_claim": "Does not measure AGI probability, intelligence, universal repository quality, security, or readiness."
+    },
+    {
+      "id": "private-workspace",
+      "place": "private",
+      "name": "Private Workspace",
+      "lifecycle": "PRIVATE_NOW",
+      "availability": "production_identity_required",
+      "action": "/account/?next=/workspace/",
+      "proof": ["/workspace/", "/docs/identity_foundation_v1.md"],
+      "authority_boundary": "Identity and PostgreSQL RLS control access; neither controls candidate release.",
+      "non_claim": "No private activity, memory, or evidence persistence is shown without a real contract."
+    },
+    {
+      "id": "axiom-seed",
+      "place": "private",
+      "name": "Axiom Seed 0.1",
+      "lifecycle": "PRIVATE_NOW",
+      "availability": "downloadable_local_client",
+      "action": "/account/?next=/workspace/#axiom-seed",
+      "proof": ["/AXIOM_SEED_PRODUCT_CONTRACT.md", "/products/axiom-seed/README.md"],
+      "authority_boundary": "Axiom witnesses repository continuity; Gate controls release.",
+      "non_claim": "No cloud upload, durable memory, source understanding, authentication, or release authority."
+    },
+    {
+      "id": "semeai-local",
+      "place": "private",
+      "name": "SemeAI Local Continuity Studio",
+      "lifecycle": "LOCAL_VERIFIED",
+      "availability": "operator_held_local_runtime",
+      "action": "/roadmap/",
+      "proof": ["/book/", "/research.html"],
+      "authority_boundary": "One local runtime connects governed retrieval, candidate generation, Gate, and receipts.",
+      "non_claim": "Not represented as a public installer, foundation model, AGI, cloud AI, or autonomous deployment authority."
+    },
+    {
+      "id": "continuity-library",
+      "place": "archive",
+      "name": "Genesis / Engineering Book / Research",
+      "lifecycle": "PUBLIC_NOW",
+      "availability": "production_evidence",
+      "action": "/genesis/",
+      "proof": ["/book/", "/research.html"],
+      "authority_boundary": "Historical admission and documentation do not become runtime release authority.",
+      "non_claim": "Evidence, history, and method are not a second runtime or independent certification."
+    },
+    {
+      "id": "axiom-interface",
+      "place": "private",
+      "name": "Axiom Governed Interface / SDK",
+      "lifecycle": "CANDIDATE_REVIEW",
+      "availability": "planned_after_first_party_proof",
+      "action": "/roadmap/",
+      "proof": ["/axiom/", "/roadmap/"],
+      "authority_boundary": "Axiom may retrieve, explain, orient, and witness; it may not authorize release.",
+      "non_claim": "No public SDK, hosted runtime beta, or durable conversational memory is claimed."
+    },
+    {
+      "id": "skill-forge",
+      "place": "archive",
+      "name": "Skill Forge / Codex Improvement Loop",
+      "lifecycle": "CANDIDATE_REVIEW",
+      "availability": "evidence_registry_only",
+      "action": "/skills/",
+      "proof": ["/skills/data/registry.json", "/roadmap/"],
+      "authority_boundary": "Registry presence and candidate generation do not grant admission.",
+      "non_claim": "Zero skills are admitted or installable; no marketplace exists."
+    },
+    {
+      "id": "skill-marketplace",
+      "place": "archive",
+      "name": "Agent Skill Marketplace",
+      "lifecycle": "HELD_FUTURE",
+      "availability": "hypothesis",
+      "action": "/roadmap/",
+      "proof": ["/roadmap/"],
+      "authority_boundary": "Payment, popularity, and seller status can never become admission or Gate authority.",
+      "non_claim": "Acquisition, versioning, compatibility, evaluation, identity, and admission gates are not yet satisfied."
+    }
+  ],
+  "inventory_facts": {
+    "benchmark_signals": 7,
+    "genesis_eras": 12,
+    "engineering_book_chapters": 24,
+    "skill_candidates": 2,
+    "admitted_skills": 0,
+    "source_paths": {
+      "benchmark_signals": "benchmark/index.html",
+      "genesis_eras": "genesis/data/eras.json",
+      "engineering_book_chapters": "assets/js/book-content.js",
+      "skill_counts": "skills/data/registry.json"
+    }
+  }
+}
