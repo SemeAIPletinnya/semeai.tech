@@ -14,6 +14,7 @@ const requireFromTest = createRequire(import.meta.url);
 const ROUTES = [
   "/",
   "/system/",
+  "/tesser/",
   "/genesis/",
   "/genesis/archive/v02/",
   "/gate.html",
@@ -776,6 +777,7 @@ async function validateSystemMap(browser, origin, tailwindRuntime) {
       "/system/",
       "/pilots/support.html",
       "/account/",
+      "/tesser/",
       "/mission/",
       "/benchmark/",
       "/genesis/",

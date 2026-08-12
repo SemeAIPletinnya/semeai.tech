@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title description">
+  <title id="title">TESSER open woven junction</title>
+  <description id="description">Three traces align around an open center and leave as a coherent path.</description>
+  <defs>
+    <linearGradient id="signal" x1="20" y1="56" x2="224" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#263239"/><stop offset=".48" stop-color="#55c7d1"/><stop offset="1" stop-color="#aeb9b6"/>
+    </linearGradient>
+    <linearGradient id="structure" x1="32" y1="202" x2="222" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#667178"/><stop offset=".62" stop-color="#e8e2d5"/><stop offset="1" stop-color="#aeb9b6"/>
+    </linearGradient>
+    <filter id="soft-signal" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M24 57H72c20 0 31 9 43 24l22 29" stroke="url(#signal)" stroke-width="8"/>
+    <path d="M24 199h48c20 0 31-9 43-24l22-29" stroke="url(#structure)" stroke-width="8"/>
+    <path d="M81 128h26" stroke="#aeb9b6" stroke-width="8"/><path d="M149 128h83" stroke="#e8e2d5" stroke-width="8"/>
+    <path d="M137 110l18 18-18 18" stroke="#55c7d1" stroke-width="3" filter="url(#soft-signal)"/>
+    <path d="M119 110l-18 18 18 18" stroke="#263239" stroke-width="3"/>
+  </g>
+  <circle cx="232" cy="128" r="5" fill="#c7a35d"/>
+</svg>

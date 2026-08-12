@@ -97,6 +97,7 @@
   function currentRoute() {
     if (path === "/crm/" || path.endsWith("/crm/index.html")) return "crm";
     if (path === "/mission/" || path.endsWith("/mission/index.html")) return "mission";
+    if (path === "/tesser/" || path.endsWith("/tesser/index.html")) return "tesser";
     if (path === "/workspace/" || path.endsWith("/workspace/index.html")) return "workspace";
     if (path === "/account/" || path.endsWith("/account/index.html") || path.endsWith("/account.html")) return "account";
     if (path.includes("/skills/")) return "skills";
@@ -199,6 +200,16 @@
         routes: [
           privateRoute,
           {
+            key: "tesser",
+            i18n: "shell.nav.tesser",
+            label: "TESSER",
+            href: "/tesser/",
+            role: "Local intelligence",
+            roleI18n: "shell.system.tesser.role",
+            summary: "Local generation, governed release, and receipts",
+            summaryI18n: "shell.system.tesser.summary",
+          },
+          {
             key: "mission",
             i18n: "shell.nav.mission",
             label: "Mission Control",
@@ -236,6 +247,7 @@
           { key: "system", i18n: "shell.nav.system", label: "System Atlas", href: "/system/", role: "Product model", roleI18n: "shell.system.atlas.role", summary: "Current, local, candidate, and held forms", summaryI18n: "shell.system.atlas.summary" },
           { key: "pilot", i18n: "shell.nav.pilot", label: "Gate Technical Pilot", href: "/pilots/support.html", role: "Working entry", summary: "One bounded release-control workflow" },
           privateRoute,
+          { key: "tesser", i18n: "shell.nav.tesser", label: "TESSER", href: "/tesser/", role: "Local intelligence", roleI18n: "shell.system.tesser.role", summary: "Local generation, governed release, and receipts", summaryI18n: "shell.system.tesser.summary" },
           { key: "mission", i18n: "shell.nav.mission", label: "Mission Control", href: "/mission/", role: "Orchestration", summary: "Real Benchmark to production Gate continuity" },
         ],
       },
@@ -635,6 +647,7 @@
       identity,
       footerColumn("shell.footer.productColumn", "Product", [
         { label: "System Atlas", i18n: "shell.nav.system", href: "/system/" },
+        { label: "TESSER Local", i18n: "shell.nav.tesser", href: "/tesser/" },
         { label: "SemeAI Gate", i18n: "shell.footer.gate", href: "/gate.html" },
         { label: "Live Gate", i18n: "shell.footer.gateDemo", href: "https://gate.semeai.tech/" },
         { label: "Gate Pilot", i18n: "shell.footer.pilot", href: "/#pilot" },

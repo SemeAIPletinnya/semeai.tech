@@ -34,8 +34,18 @@ manifest.forms.forEach((form) => {
 assert.equal(manifest.forms.find((form) => form.id === "skill-forge")?.lifecycle, "CANDIDATE_REVIEW");
 assert.equal(manifest.forms.find((form) => form.id === "skill-marketplace")?.lifecycle, "HELD_FUTURE");
 assert.equal(manifest.forms.find((form) => form.id === "semeai-local")?.lifecycle, "LOCAL_VERIFIED");
+assert.equal(manifest.forms.find((form) => form.id === "semeai-local")?.name, "TESSER Local Studio");
+assert.equal(manifest.forms.find((form) => form.id === "semeai-local")?.action, "/tesser/");
+assert.equal(manifest.forms.find((form) => form.id === "semeai-local")?.authority_boundary.includes("SaC/PoR Gate"), true);
 assert.equal(manifest.forms.find((form) => form.id === "mission-control")?.lifecycle, "PRIVATE_NOW");
 assert.equal(manifest.forms.find((form) => form.id === "mission-control")?.action, "/account/?next=/mission/");
+assert.match(read("tesser/index.html"), /http:\/\/127\.0\.0\.1:8765\//);
+assert.match(read("tesser/index.html"), /github\.com\/SemeAIPletinnya\/TESSER/);
+assert.doesNotMatch(read("tesser/index.html"), /fetch\(/);
+assert.match(read("assets/css/tesser-world.css"), /prefers-reduced-motion/);
+assert.match(read("workspace/index.html"), /id="tesser-local"/);
+assert.match(read("workspace/index.html"), /http:\/\/127\.0\.0\.1:8765\//);
+assert.match(read("workspace/index.html"), /github\.com\/SemeAIPletinnya\/TESSER/);
 assert.match(manifest.claim_boundary, /does not create or prove AGI/i);
 assert.doesNotMatch(JSON.stringify(manifest), /solves AGI|AGI solved|guarantees safety/i);
 

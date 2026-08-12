@@ -1,7 +1,7 @@
 {
   "schema": "semeai.product-world.atlas.v1",
-  "captured_at": "2026-08-09T00:00:00Z",
-  "production_baseline": "47681e898a63396a916d1388ebc67105fc8c4773",
+  "captured_at": "2026-08-12T00:00:00Z",
+  "production_baseline": "ffb02e149c22103a9187b405970febf0c2cb4138",
   "product_model": "GOVERNED_CONTINUITY_SYSTEM",
   "claim_boundary": "SemeAI does not create or prove AGI. It supplies governed context admission, evidence lineage, independent release control, linked receipts, and inspectable continuity around intelligent work.",
   "runtime_states": ["PROCEED", "NEEDS_REVIEW", "SILENCE"],
@@ -112,13 +112,13 @@
     {
       "id": "semeai-local",
       "place": "private",
-      "name": "SemeAI Local Continuity Studio",
+      "name": "TESSER Local Studio",
       "lifecycle": "LOCAL_VERIFIED",
-      "availability": "operator_held_local_runtime",
-      "action": "/roadmap/",
-      "proof": ["/book/", "/research.html"],
-      "authority_boundary": "One local runtime connects governed retrieval, candidate generation, Gate, and receipts.",
-      "non_claim": "Not represented as a public installer, foundation model, AGI, cloud AI, or autonomous deployment authority."
+      "availability": "public_source_local_runtime",
+      "action": "/tesser/",
+      "proof": ["/tesser/", "https://github.com/SemeAIPletinnya/TESSER", "/book/", "/research.html"],
+      "authority_boundary": "TESSER recovers context and generates candidates; the configured SaC/PoR Gate remains final release authority.",
+      "non_claim": "Public source and setup are available; no private archive, machine configuration, foundation model, cloud AI, AGI, or autonomous deployment authority is included."
     },
     {
       "id": "continuity-library",
