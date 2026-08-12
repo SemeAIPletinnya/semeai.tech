@@ -174,6 +174,28 @@ body.identity-route::before {
 .workspace-quick-grid span { grid-column: 1 / -1; color: var(--identity-dim); font: .62rem/1 var(--identity-mono); letter-spacing: .1em; }
 .workspace-quick-grid strong { font: 500 clamp(1.8rem, 3vw, 3.2rem)/1 var(--identity-serif); }
 .workspace-quick-grid b { color: var(--identity-gold); }
+.workspace-tesser { display: grid; grid-template-columns: 1.08fr .92fr; min-height: 34rem; margin-top: 1px; border: 1px solid var(--identity-line); background: rgba(3, 11, 15, .92); overflow: hidden; }
+.workspace-tesser-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(2rem, 5vw, 5rem); }
+.workspace-tesser-copy h2 { max-width: 42rem; margin: .7rem 0 1.25rem; font: 500 clamp(2.3rem, 4.7vw, 5rem)/.97 var(--identity-serif); letter-spacing: -.035em; }
+.workspace-tesser-copy > p:not(.identity-index) { max-width: 42rem; color: var(--identity-dim); line-height: 1.8; }
+.workspace-tesser-facts { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+.workspace-tesser-facts span { padding: .55rem .7rem; border: 1px solid var(--identity-line); color: var(--identity-cyan); font: .56rem/1 var(--identity-mono); letter-spacing: .09em; }
+.workspace-tesser-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.workspace-tesser-actions a { padding: .9rem 1rem; border: 1px solid var(--identity-line); color: var(--identity-ink); font: .62rem/1 var(--identity-mono); letter-spacing: .08em; text-decoration: none; transition: border-color .25s ease, background .25s ease; }
+.workspace-tesser-actions a:hover,
+.workspace-tesser-actions a:focus-visible { border-color: var(--identity-cyan); background: rgba(9, 34, 41, .94); outline: none; }
+.workspace-tesser-copy small { margin-top: 1.2rem; color: var(--identity-gold); font: .58rem/1.6 var(--identity-mono); }
+.workspace-tesser-stage { position: relative; display: grid; place-items: center; min-height: 30rem; border-left: 1px solid var(--identity-line); background: radial-gradient(circle, rgba(45, 144, 149, .16), transparent 42%), linear-gradient(135deg, transparent 49.85%, var(--identity-line) 50%, transparent 50.15%); }
+.workspace-tesser-stage::before,
+.workspace-tesser-stage::after { content: ""; position: absolute; inset: 16%; border: 1px solid var(--identity-line); transform: rotate(45deg); }
+.workspace-tesser-stage::after { inset: 29%; border-style: dashed; animation: workspace-tesser-orbit 28s linear infinite; }
+.workspace-tesser-stage img { position: relative; z-index: 2; width: min(40%, 12rem); height: auto; filter: drop-shadow(0 0 25px rgba(98, 221, 220, .18)); }
+.workspace-tesser-stage span { position: absolute; z-index: 1; width: .35rem; height: .35rem; border-radius: 50%; background: var(--identity-cyan); box-shadow: 0 0 15px var(--identity-cyan); }
+.workspace-tesser-stage span:nth-child(1) { top: 17%; left: 50%; }
+.workspace-tesser-stage span:nth-child(2) { top: 50%; right: 16%; }
+.workspace-tesser-stage span:nth-child(3) { bottom: 16%; left: 50%; background: var(--identity-gold); }
+.workspace-tesser-stage span:nth-child(4) { top: 50%; left: 16%; }
+@keyframes workspace-tesser-orbit { to { transform: rotate(405deg); } }
 .workspace-lower-grid { display: grid; grid-template-columns: 1.25fr .75fr; border: 1px solid var(--identity-line); border-top: 0; }
 .workspace-empty-state,
 .workspace-axiom-state { min-height: 26rem; padding: clamp(2rem, 4vw, 4rem); }
@@ -242,9 +264,11 @@ body.identity-route::before {
   .identity-grid,
   .workspace-identity-hero,
   .workspace-lower-grid,
+  .workspace-tesser,
   .crm-hero { grid-template-columns: 1fr; }
   .identity-panel { border-right: 0; border-bottom: 1px solid var(--identity-line); }
   .workspace-empty-state { border-right: 0; border-bottom: 1px solid var(--identity-line); }
+  .workspace-tesser-stage { border-left: 0; border-top: 1px solid var(--identity-line); }
   .crm-metrics { grid-template-columns: 1fr 1fr; }
   .crm-metrics div:nth-child(2) { border-right: 0; }
   .crm-metrics div:nth-child(-n+2) { border-bottom: 1px solid var(--identity-line); }
@@ -272,6 +296,8 @@ body.identity-route::before {
   .private-topbar nav button { min-height: 2.2rem; padding: 0 .55rem; font-size: .58rem; }
   .private-topbar .lang-switch { width: 100%; justify-content: flex-end; }
   .workspace-quick-grid { grid-template-columns: 1fr; }
+  .workspace-tesser { grid-template-columns: 1fr; }
+  .workspace-tesser-stage { min-height: 22rem; }
   .workspace-quick-grid a { min-height: 9rem; padding: 1.35rem; }
   .crm-hero h1 { font-size: clamp(3.6rem, 19vw, 6rem); }
   .crm-metrics { grid-template-columns: 1fr 1fr; }
@@ -289,4 +315,6 @@ body.identity-route::before {
   .identity-orbit { animation: none !important; }
   .identity-provider,
   .workspace-quick-grid a { transition: none !important; }
+  .workspace-tesser-stage::after { animation: none !important; }
+  .workspace-tesser-actions a { transition: none !important; }
 }
