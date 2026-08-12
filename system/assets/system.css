@@ -10,9 +10,9 @@
   --system-review: #d7a95b;
   --system-held: #8d7771;
   --system-line: rgba(126, 164, 157, 0.16);
-  --system-serif: "Newsreader", Georgia, serif;
-  --system-sans: "Inter", system-ui, sans-serif;
-  --system-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --system-serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --system-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --system-mono: "Cascadia Mono", Consolas, monospace;
   --system-ease: cubic-bezier(.2,.74,.18,1);
   --world-x: 0;
   --world-y: 0;
