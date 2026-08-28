@@ -1,0 +1,35 @@
+{
+  "schema_version": "semeai.repository-worlds.v0.1",
+  "captured_at": "2026-08-28T00:00:00Z",
+  "authority_boundary": "A repository lineage is not a released game. Early-access admission is not Gate release authority.",
+  "ecosystem": {
+    "declared_repositories": 22,
+    "pinned_repositories": 21,
+    "empty_repositories": 1,
+    "playable_products": 1
+  },
+  "product": {
+    "product_key": "narthex-repository-worlds",
+    "name": "NARTHEX — Repository Worlds",
+    "kind": "THIRD_PERSON_REPOSITORY_WORLD",
+    "lifecycle": "LOCAL_PLAYABLE_CANDIDATE",
+    "distribution": "HELD_NO_ADMITTED_BUILD",
+    "early_access": "REQUESTABLE_AFTER_SIGN_IN",
+    "platform": "WINDOWS",
+    "runtime": "CRYENGINE 5.7",
+    "provinces": [
+      {
+        "key": "kyirosa",
+        "name": "Kyirosa",
+        "role": "CAPITAL_OF_MEMORY_AND_GATE",
+        "state": "AUTHORED_PROTOTYPE"
+      },
+      {
+        "key": "sirkatal",
+        "name": "Sirkatal",
+        "role": "FIRST_LIVING_PROVINCE",
+        "state": "AUTHORED_PROTOTYPE"
+      }
+    ]
+  }
+}

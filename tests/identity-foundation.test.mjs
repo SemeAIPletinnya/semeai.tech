@@ -15,6 +15,9 @@ const privateWorldCss = read("assets", "css", "private-world.css");
 const axiomWitness = read("assets", "brand", "axiom-witness.svg");
 const config = read("assets", "js", "identity-config.js");
 const migration = read("supabase", "migrations", "202608080001_identity_foundation_v1.sql");
+const earlyAccessMigration = read("supabase", "migrations", "202608280001_early_access_v1.sql");
+const worlds = read("worlds", "index.html");
+const worldCatalog = JSON.parse(read("assets", "data", "repository-worlds.json"));
 const packageJson = JSON.parse(read("package.json"));
 
 assert.match(account, /data-identity-provider="google"/);
@@ -37,9 +40,15 @@ assert.match(workspace, /workspace-seed-title/);
 assert.match(workspace, /href="\/downloads\/axiom-seed-windows\.zip"/);
 assert.match(workspace, /READ-ONLY V1/);
 assert.match(workspace, /WITNESS ONLY/);
+assert.match(workspace, /id="early-access"/);
+assert.match(workspace, /data-early-access-product="narthex-repository-worlds"/);
+assert.match(workspace, /BUILD DELIVERY/);
+assert.match(workspace, /NOT CONNECTED/);
 assert.doesNotMatch(workspace, /data-private-record|sample receipt/i);
 assert.match(crm, /id="crm-private"[^>]*hidden/);
 assert.match(crm, /OWNER-ONLY CRM/);
+assert.match(crm, /id="crm-access-rows"/);
+assert.match(crm, /Approval creates a separate product entitlement/);
 assert.doesNotMatch(crm, /data-semeai-nav|href="\/crm\/"/);
 
 assert.match(runtime, /flowType:\s*"pkce"/);
@@ -52,7 +61,12 @@ assert.match(runtime, /safeNextPath/);
 assert.match(runtime, /ALLOWED_PRIVATE_ROUTES/);
 assert.match(runtime, /window\.top !== window\.self/);
 assert.match(runtime, /admin_memberships/);
-assert.ok(runtime.indexOf("const membership = await") < runtime.indexOf("const registrationResult = await"), "CRM membership must be checked before registration query");
+assert.match(runtime, /request_early_access/);
+assert.match(runtime, /set_early_access_decision/);
+assert.match(runtime, /early_access_requests/);
+assert.match(runtime, /product_entitlements/);
+assert.doesNotMatch(runtime, /from\("early_access_requests"\)\.insert|from\("product_entitlements"\)\.(insert|update|delete)/);
+assert.ok(runtime.indexOf("const membership = await") < runtime.indexOf("const [registrationResult"), "CRM membership must be checked before registration and access queries");
 assert.doesNotMatch(runtime, /service[_-]?role|provider_token|provider_refresh_token|localStorage/i);
 assert.match(privateWorldRuntime, /prefers-reduced-motion/);
 assert.match(privateWorldRuntime, /MutationObserver/);
@@ -82,6 +96,36 @@ assert.doesNotMatch(migration, /grant (insert|delete)[\s\S]+registrations[\s\S]+
 assert.match(migration, /auth\.users/);
 assert.match(migration, /auth\.identities/);
 assert.match(migration, /provider in \('google', 'github'\)/);
+
+for (const table of ["early_access_requests", "product_entitlements"]) {
+  assert.match(earlyAccessMigration, new RegExp(`alter table public\\.${table} enable row level security`, "i"));
+  assert.match(earlyAccessMigration, new RegExp(`revoke all on public\\.${table} from public, anon, authenticated`, "i"));
+  assert.match(earlyAccessMigration, new RegExp(`grant select on public\\.${table} to authenticated`, "i"));
+}
+assert.match(earlyAccessMigration, /create or replace function public\.request_early_access/);
+assert.match(earlyAccessMigration, /create or replace function public\.set_early_access_decision/);
+assert.match(earlyAccessMigration, /security definer/g);
+assert.match(earlyAccessMigration, /caller_id := \(select auth\.uid\(\)\)/);
+assert.match(earlyAccessMigration, /not \(select private\.is_semeai_admin\(\)\)/);
+assert.match(earlyAccessMigration, /product_key in \('narthex-repository-worlds'\)/);
+assert.match(earlyAccessMigration, /from public\.registrations registration/);
+assert.doesNotMatch(earlyAccessMigration, /grant (insert|update|delete) on public\.(early_access_requests|product_entitlements) to authenticated/i);
+assert.doesNotMatch(earlyAccessMigration, /service[_-]?role|provider_token|provider_refresh_token|access_token|sb_secret/i);
+
+assert.match(worlds, /NARTHEX/);
+assert.match(worlds, /KYIROSA/);
+assert.match(worlds, /SIRKATAL/);
+assert.match(worlds, /BUILD DISTRIBUTION HELD/);
+assert.doesNotMatch(worlds, /download[^<]*(game|narthex).*\.zip/i);
+assert.equal(worldCatalog.schema_version, "semeai.repository-worlds.v0.1");
+assert.deepEqual(worldCatalog.ecosystem, {
+  declared_repositories: 22,
+  pinned_repositories: 21,
+  empty_repositories: 1,
+  playable_products: 1,
+});
+assert.equal(worldCatalog.product.product_key, "narthex-repository-worlds");
+assert.equal(worldCatalog.product.distribution, "HELD_NO_ADMITTED_BUILD");
 
 assert.equal(packageJson.dependencies["@supabase/supabase-js"], "2.112.2");
 assert.match(packageJson.scripts["test:axiom-seed"], /products\/axiom-seed/);

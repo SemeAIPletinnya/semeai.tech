@@ -1,0 +1,64 @@
+{
+  "schema_version": "semeai.subagent-box.v0.1",
+  "captured_at": "2026-08-28T00:00:00Z",
+  "snapshot_kind": "SANITIZED_STATIC_SNAPSHOT",
+  "authority_boundary": "Role metadata is not a running worker. Public presence is not execution or release authority.",
+  "runtime": {
+    "name": "TESSER Local",
+    "execution_scope": "LOCAL_ONLY",
+    "connection_state": "NOT_CONNECTED",
+    "live_instances": null,
+    "public_endpoint": false
+  },
+  "catalog_summary": {
+    "unique_skills": 60,
+    "ready": 1,
+    "partial": 1,
+    "host_bound": 58
+  },
+  "cells": [
+    {
+      "cell_id": "governed-work",
+      "name": "GOVERNED WORK CELL",
+      "implementation_state": "REAL",
+      "execution_scope": "LOCAL_ONLY",
+      "connection_state": "NOT_CONNECTED",
+      "availability": "INSPECTABLE_ONLY",
+      "authority": ["OBSERVE", "COMPOSE_CANDIDATE"],
+      "decision_state": "NO_DECISION",
+      "backing_evidence": ["tesser-governed-work"],
+      "name_key": "skills.agents.cell.governed.name",
+      "summary_key": "skills.agents.cell.governed.summary",
+      "boundary_key": "skills.agents.cell.governed.boundary"
+    },
+    {
+      "cell_id": "visual-worker-pool",
+      "name": "VISUAL WORKER POOL",
+      "implementation_state": "PROTOTYPE",
+      "execution_scope": "HOST_BOUND",
+      "connection_state": "NOT_CONNECTED",
+      "availability": "INSPECTABLE_ONLY",
+      "authority": ["COMPOSE_CANDIDATE"],
+      "decision_state": "NO_DECISION",
+      "backing_evidence": ["hatch-pet/base-worker", "hatch-pet/row-worker"],
+      "name_key": "skills.agents.cell.visual.name",
+      "summary_key": "skills.agents.cell.visual.summary",
+      "boundary_key": "skills.agents.cell.visual.boundary"
+    },
+    {
+      "cell_id": "blind-qa",
+      "name": "BLIND QA CELL",
+      "implementation_state": "PROTOTYPE",
+      "execution_scope": "HOST_BOUND",
+      "connection_state": "NOT_CONNECTED",
+      "availability": "INSPECTABLE_ONLY",
+      "authority": ["REVIEW"],
+      "decision_state": "NO_DECISION",
+      "backing_evidence": ["hatch-pet/blind-qa"],
+      "name_key": "skills.agents.cell.qa.name",
+      "summary_key": "skills.agents.cell.qa.summary",
+      "boundary_key": "skills.agents.cell.qa.boundary"
+    }
+  ],
+  "public_receipts": []
+}

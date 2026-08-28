@@ -1,10 +1,10 @@
 (() => {
   const path = (location.pathname || "").toLowerCase();
   const routes = [
-    { key: "home", number: "01", i18n: "v2.nav.field", label: "Field", href: "/" },
+    { key: "home", number: "01", i18n: "shell.nav.product", label: "Product", href: "/" },
     { key: "gate", number: "02", i18n: "v2.nav.gate", label: "Gate", href: "/gate.html" },
     { key: "benchmark", number: "03", i18n: "v2.nav.evidence", label: "Evidence", href: "/benchmark/" },
-    { key: "genesis", i18n: "v2.nav.genesis", label: "Genesis", href: "/genesis/" },
+    { key: "worlds", number: "04", i18n: "shell.nav.worlds", label: "Worlds", href: "/worlds/" },
   ];
   const publicRouteContexts = [
     {
@@ -50,6 +50,17 @@
       roleI18n: "shell.route.genesis.role",
       summary: "Admitted historical chronology",
       summaryI18n: "shell.route.genesis.summary",
+    },
+    {
+      key: "worlds",
+      href: "/worlds/",
+      number: "05",
+      title: "Repository Worlds",
+      titleI18n: "shell.nav.worlds",
+      role: "Early access",
+      roleI18n: "shell.system.worlds.role",
+      summary: "NARTHEX and its authored provinces",
+      summaryI18n: "shell.system.worlds.summary",
     },
     {
       key: "system",
@@ -101,6 +112,7 @@
     if (path === "/workspace/" || path.endsWith("/workspace/index.html")) return "workspace";
     if (path === "/account/" || path.endsWith("/account/index.html") || path.endsWith("/account.html")) return "account";
     if (path.includes("/skills/")) return "skills";
+    if (path.includes("/worlds/")) return "worlds";
     if (path.includes("/roadmap/")) return "roadmap";
     if (path === "/system/" || path.endsWith("/system/index.html")) return "system";
     if (path === "/" || (path.endsWith("/index.html") && !path.includes("/book/") && !path.includes("/genesis/") && !path.includes("/benchmark/"))) return "home";
@@ -199,6 +211,7 @@
         i18n: "shell.system.product",
         routes: [
           privateRoute,
+          publicRoute("worlds", "shell.nav.worlds", "Repository Worlds", "/worlds/"),
           {
             key: "tesser",
             i18n: "shell.nav.tesser",
@@ -245,6 +258,7 @@
         i18n: "shell.system.productWorld",
         routes: [
           { key: "system", i18n: "shell.nav.system", label: "System Atlas", href: "/system/", role: "Product model", roleI18n: "shell.system.atlas.role", summary: "Current, local, candidate, and held forms", summaryI18n: "shell.system.atlas.summary" },
+          { key: "worlds", i18n: "shell.nav.worlds", label: "Repository Worlds", href: "/worlds/", role: "Early access", roleI18n: "shell.system.worlds.role", summary: "NARTHEX and its authored provinces", summaryI18n: "shell.system.worlds.summary" },
           { key: "pilot", i18n: "shell.nav.pilot", label: "Gate Technical Pilot", href: "/pilots/support.html", role: "Working entry", summary: "One bounded release-control workflow" },
           privateRoute,
           { key: "tesser", i18n: "shell.nav.tesser", label: "TESSER", href: "/tesser/", role: "Local intelligence", roleI18n: "shell.system.tesser.role", summary: "Local generation, governed release, and receipts", summaryI18n: "shell.system.tesser.summary" },
@@ -554,7 +568,7 @@
     }
 
     const actions = element("div", { class: "header-actions" });
-    const pilot = routeLink({ key: "pilot", i18n: "shell.nav.pilot", label: "Request a pilot", href: "/#pilot" }, "btn-primary header-pilot");
+    const pilot = routeLink({ key: "early-access", i18n: "shell.nav.earlyAccess", label: "Early access", href: "/worlds/#early-access" }, "btn-primary header-pilot");
     const burger = element("button", {
       type: "button",
       class: "nav-burger",
@@ -578,7 +592,7 @@
     const mobileTitle = element("span", { class: "mobile-section-title", "data-i18n": "shell.nav.navigate" }, t("shell.nav.navigate", "Navigate SemeAI"));
     mobileNav.append(mobileTitle);
     routes.forEach((route) => mobileNav.append(mobileRouteLink(route)));
-    mobileNav.append(mobileRouteLink({ key: "pilot", i18n: "shell.nav.pilot", label: "Request a pilot", href: "/#pilot" }));
+    mobileNav.append(mobileRouteLink({ key: "early-access", i18n: "shell.nav.earlyAccess", label: "Early access", href: "/worlds/#early-access" }));
 
     const mobileSystem = element("nav", {
       class: "mobile-section mobile-section--system",
@@ -647,6 +661,7 @@
       identity,
       footerColumn("shell.footer.productColumn", "Product", [
         { label: "System Atlas", i18n: "shell.nav.system", href: "/system/" },
+        { label: "Repository Worlds", i18n: "shell.nav.worlds", href: "/worlds/" },
         { label: "TESSER Local", i18n: "shell.nav.tesser", href: "/tesser/" },
         { label: "SemeAI Gate", i18n: "shell.footer.gate", href: "/gate.html" },
         { label: "Live Gate", i18n: "shell.footer.gateDemo", href: "https://gate.semeai.tech/" },
