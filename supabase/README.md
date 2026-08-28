@@ -9,8 +9,27 @@ The repository contains no Supabase project secret and no OAuth provider secret.
 3. Run `migrations/202608080001_identity_foundation_v1.sql`.
 4. Inspect Authentication > Users after the first real login.
 5. Admit the owner's stable `auth.users.id` to `public.admin_memberships` using the final operator statement at the bottom of the migration.
+6. Run `migrations/202608280001_early_access_v1.sql` only after Identity V1 is present.
 
 Do not grant CRM access by a frontend flag or by an unverified email comparison. The resulting membership is keyed to the stable Supabase user UUID.
+
+## Early Access V1
+
+Early access uses two RLS-protected tables:
+
+- `early_access_requests` records authenticated user intent;
+- `product_entitlements` records a distinct owner-admitted access decision.
+
+Users have SELECT-only access to their own rows and receive no direct
+INSERT/UPDATE/DELETE grants. Requests and owner decisions use the bounded
+`request_early_access` and `set_early_access_decision` RPCs. The first allowed
+product key is `narthex-repository-worlds`; adding another key requires a
+reviewed migration.
+
+An active entitlement does not imply that a downloadable build exists. A real
+gated binary requires a private bucket, an admitted release manifest and hash,
+and a short-lived delivery contract. GitHub Pages files are public and must not
+be represented as entitled downloads.
 
 ## Auth URL configuration
 

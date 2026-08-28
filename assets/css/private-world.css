@@ -584,7 +584,7 @@ body.identity-route.private-world-route::before {
 
 .workspace-private-world .workspace-quick-grid {
   position: relative;
-  grid-template-columns: 1.12fr .94fr .94fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.5rem, 4vw, 5rem);
   margin-top: 1rem;
   border: 0;

@@ -7,6 +7,7 @@ if (window.top !== window.self) {
 }
 
 const SESSION_STORAGE_KEY = "semeai_identity_session";
+const EARLY_ACCESS_PRODUCT_KEY = "narthex-repository-worlds";
 const ALLOWED_PRIVATE_ROUTES = new Set(["/account/", "/workspace/", "/mission/", "/crm/"]);
 const route = document.body?.dataset.identityRoute || "";
 
@@ -209,6 +210,106 @@ async function initAccount(client) {
   bindSignOut(client);
 }
 
+function earlyAccessRow(data) {
+  if (Array.isArray(data)) return data[0] || null;
+  return data || null;
+}
+
+function renderEarlyAccessState(request, entitlement, mode = "ready") {
+  const state = byId("workspace-access-state");
+  const message = byId("workspace-access-message");
+  const button = byId("workspace-access-request");
+  if (!state || !message || !button) return;
+
+  let label = "REQUEST AVAILABLE";
+  let copyKey = "workspace.access.available";
+  let requestEnabled = mode === "ready";
+
+  if (mode === "unavailable") {
+    label = "CONTRACT UNAVAILABLE";
+    copyKey = "workspace.access.unavailable";
+    requestEnabled = false;
+  } else if (mode === "error") {
+    label = "REQUEST NOT RETAINED";
+    copyKey = "workspace.access.error";
+    requestEnabled = true;
+  } else if (entitlement?.status === "active") {
+    label = "EARLY ACCESS ADMITTED";
+    copyKey = "workspace.access.admitted";
+    requestEnabled = false;
+  } else if (entitlement?.status === "revoked" || request?.status === "revoked") {
+    label = "ACCESS REVOKED";
+    copyKey = "workspace.access.revoked";
+    requestEnabled = false;
+  } else if (request?.status === "pending") {
+    label = "PENDING REVIEW";
+    copyKey = "workspace.access.pending";
+    requestEnabled = false;
+  } else if (request?.status === "declined") {
+    label = "DECLINED";
+    copyKey = "workspace.access.declined";
+    requestEnabled = false;
+  } else if (request?.status === "approved") {
+    label = "ENTITLEMENT HELD";
+    copyKey = "workspace.access.unavailable";
+    requestEnabled = false;
+  }
+
+  state.textContent = label;
+  state.dataset.accessState = label.toLowerCase().replaceAll(" ", "-");
+  message.setAttribute("data-identity-i18n", copyKey);
+  message.textContent = t(copyKey);
+  button.disabled = !requestEnabled;
+}
+
+async function initEarlyAccess(client, userId) {
+  const button = byId("workspace-access-request");
+  if (!button) return;
+
+  const [requestResult, entitlementResult] = await Promise.all([
+    client
+      .from("early_access_requests")
+      .select("user_id,product_key,status,requested_at,updated_at,decided_at")
+      .eq("user_id", userId)
+      .eq("product_key", EARLY_ACCESS_PRODUCT_KEY)
+      .maybeSingle(),
+    client
+      .from("product_entitlements")
+      .select("user_id,product_key,status,granted_at,revoked_at")
+      .eq("user_id", userId)
+      .eq("product_key", EARLY_ACCESS_PRODUCT_KEY)
+      .maybeSingle(),
+  ]);
+
+  if (requestResult?.error || entitlementResult?.error) {
+    renderEarlyAccessState(null, null, "unavailable");
+    return;
+  }
+
+  let request = requestResult?.data || null;
+  let entitlement = entitlementResult?.data || null;
+  renderEarlyAccessState(request, entitlement);
+
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    button.setAttribute("aria-busy", "true");
+    const result = await client.rpc("request_early_access", {
+      requested_product_key: EARLY_ACCESS_PRODUCT_KEY,
+    });
+    button.removeAttribute("aria-busy");
+    if (result?.error) {
+      renderEarlyAccessState(null, null, "error");
+      return;
+    }
+    request = earlyAccessRow(result?.data) || {
+      user_id: userId,
+      product_key: EARLY_ACCESS_PRODUCT_KEY,
+      status: "pending",
+    };
+    renderEarlyAccessState(request, entitlement);
+  }, { once: true });
+}
+
 async function initWorkspace(client, surface = "workspace") {
   const states = ["identity-restoring", "identity-unconfigured", "identity-error"];
   const providerError = errorFromLocation();
@@ -235,6 +336,7 @@ async function initWorkspace(client, surface = "workspace") {
   if (privateSurface) privateSurface.hidden = false;
   setRuntimeState("signed-in");
   bindSignOut(client);
+  if (surface === "workspace") await initEarlyAccess(client, profile.id);
 }
 
 function todayKey(value) {
@@ -349,6 +451,103 @@ function renderCrm(client, records) {
   });
 }
 
+function earlyAccessDecisions(status) {
+  if (status === "pending") return ["pending", "approved", "declined"];
+  if (status === "approved") return ["approved", "revoked"];
+  if (status === "declined") return ["declined", "approved"];
+  if (status === "revoked") return ["revoked", "approved"];
+  return [String(status || "pending")];
+}
+
+function renderCrmAccess(client, requests, entitlements, registrations) {
+  const rows = byId("crm-access-rows");
+  const empty = byId("crm-access-empty");
+  if (!rows || !empty) return;
+
+  const registrationMap = new Map(registrations.map((record) => [record.user_id, record]));
+  const entitlementMap = new Map(entitlements.map((record) => [`${record.user_id}:${record.product_key}`, record]));
+  setText("crm-access-pending", String(requests.filter((record) => record.status === "pending").length));
+  setText("crm-access-active", String(entitlements.filter((record) => record.status === "active").length));
+  empty.hidden = requests.length > 0;
+
+  const renderRows = () => {
+    rows.replaceChildren(...requests.map((request) => {
+      const row = document.createElement("article");
+      row.className = "crm-access-row";
+      const registration = registrationMap.get(request.user_id) || {};
+      const entitlementKey = `${request.user_id}:${request.product_key}`;
+      const entitlement = entitlementMap.get(entitlementKey) || null;
+
+      const person = document.createElement("div");
+      person.className = "crm-access-person";
+      const personName = document.createElement("strong");
+      personName.textContent = registration.display_name || "Registered identity";
+      const personEmail = document.createElement("small");
+      personEmail.textContent = registration.primary_email || request.user_id;
+      person.append(personName, personEmail);
+
+      const product = document.createElement("span");
+      product.className = "crm-access-product-key";
+      product.textContent = request.product_key;
+      const requestState = document.createElement("strong");
+      requestState.className = "crm-access-state";
+      requestState.textContent = String(request.status || "pending").toUpperCase();
+      const entitlementState = document.createElement("span");
+      entitlementState.className = "crm-access-state";
+      entitlementState.textContent = entitlement?.status ? entitlement.status.toUpperCase() : "NONE";
+
+      const decision = document.createElement("div");
+      decision.className = "crm-access-decision";
+      const select = document.createElement("select");
+      select.setAttribute("aria-label", `${t("crm.access.decision")}: ${registration.display_name || request.user_id}`);
+      earlyAccessDecisions(request.status).forEach((value) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value.toUpperCase();
+        option.selected = value === request.status;
+        select.append(option);
+      });
+      const save = document.createElement("button");
+      save.className = "crm-save";
+      save.type = "button";
+      save.textContent = t("crm.access.save");
+      save.addEventListener("click", async () => {
+        save.disabled = true;
+        save.setAttribute("aria-busy", "true");
+        const result = await client.rpc("set_early_access_decision", {
+          target_user_id: request.user_id,
+          target_product_key: request.product_key,
+          target_status: select.value,
+        });
+        save.removeAttribute("aria-busy");
+        save.disabled = false;
+        if (result?.error) {
+          save.textContent = "ERROR";
+          return;
+        }
+        const resolved = earlyAccessRow(result?.data) || {};
+        request.status = resolved.request_status || select.value;
+        if (resolved.entitlement_status) {
+          entitlementMap.set(entitlementKey, {
+            user_id: request.user_id,
+            product_key: request.product_key,
+            status: resolved.entitlement_status,
+          });
+        }
+        save.textContent = t("crm.access.saved");
+        renderRows();
+        setText("crm-access-pending", String(requests.filter((record) => record.status === "pending").length));
+        setText("crm-access-active", String([...entitlementMap.values()].filter((record) => record.status === "active").length));
+      });
+      decision.append(select, save);
+      row.append(person, product, requestState, entitlementState, decision);
+      return row;
+    }));
+  };
+
+  renderRows();
+}
+
 async function initCrm(client) {
   const baseStates = ["identity-restoring", "identity-unconfigured", "identity-error", "crm-denied"];
   const identity = await validatedIdentity(client);
@@ -363,16 +562,39 @@ async function initCrm(client) {
     return;
   }
 
-  const registrationResult = await client
-    .from("registrations")
-    .select("user_id,created_at,last_sign_in_at,display_name,primary_email,avatar_url,providers,lifecycle_status,owner_note")
-    .order("created_at", { ascending: false });
+  const [registrationResult, requestResult, entitlementResult] = await Promise.all([
+    client
+      .from("registrations")
+      .select("user_id,created_at,last_sign_in_at,display_name,primary_email,avatar_url,providers,lifecycle_status,owner_note")
+      .order("created_at", { ascending: false }),
+    client
+      .from("early_access_requests")
+      .select("user_id,product_key,status,requested_at,updated_at,decided_at")
+      .order("requested_at", { ascending: false }),
+    client
+      .from("product_entitlements")
+      .select("user_id,product_key,status,granted_at,revoked_at")
+      .order("granted_at", { ascending: false }),
+  ]);
   if (registrationResult?.error) throw registrationResult.error;
 
   baseStates.forEach((id) => { const node = byId(id); if (node) node.hidden = true; });
   byId("crm-private").hidden = false;
   setText("crm-owner-email", identity.user.email || "Owner identity");
-  renderCrm(client, Array.isArray(registrationResult.data) ? registrationResult.data : []);
+  const registrations = Array.isArray(registrationResult.data) ? registrationResult.data : [];
+  renderCrm(client, registrations);
+  if (requestResult?.error || entitlementResult?.error) {
+    byId("crm-access-empty").hidden = false;
+    byId("crm-access-empty").textContent = t("workspace.access.unavailable");
+    byId("crm-access-rows").replaceChildren();
+  } else {
+    renderCrmAccess(
+      client,
+      Array.isArray(requestResult.data) ? requestResult.data : [],
+      Array.isArray(entitlementResult.data) ? entitlementResult.data : [],
+      registrations,
+    );
+  }
   setRuntimeState("owner-authorized");
   bindSignOut(client);
 }

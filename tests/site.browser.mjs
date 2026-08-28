@@ -21,6 +21,7 @@ const ROUTES = [
   "/benchmark/",
   "/book/",
   "/research.html",
+  "/worlds/",
   "/skills/",
   "/roadmap/",
   "/benchmark/workspace/",
@@ -416,6 +417,10 @@ async function validateMatrix(browser, origin, tailwindRuntime) {
         );
         const touchTarget = burger || primary;
         const rectangle = touchTarget?.getBoundingClientRect();
+        const observatory = document.querySelector("[data-subagent-observatory]");
+        const subagentCells = [...document.querySelectorAll("[data-subagent-cell]")];
+        const viewportWidth = document.documentElement.clientWidth;
+        const subagentRects = subagentCells.map((cell) => cell.getBoundingClientRect());
 
         return {
           path: location.pathname,
@@ -428,6 +433,16 @@ async function validateMatrix(browser, origin, tailwindRuntime) {
           touchTarget: rectangle
             ? { width: rectangle.width, height: rectangle.height }
             : null,
+          subagentObservatory: observatory
+            ? {
+                visible: visible(observatory) && subagentCells.every(visible),
+                cells: subagentCells.map((cell) => cell.dataset.subagentCell),
+                withinViewport: subagentRects.every(
+                  ({ left, right, width: cellWidth }) =>
+                    cellWidth > 0 && left >= -1 && right <= viewportWidth + 1,
+                ),
+              }
+            : null,
         };
       });
 
@@ -438,6 +453,24 @@ async function validateMatrix(browser, origin, tailwindRuntime) {
       assert.equal(state.headingVisible, true, `${route} should expose a visible heading`);
       assert.ok(state.navLinks >= 3, `${route} should retain route navigation`);
       assert.deepEqual(errors, [], `${route} should not emit browser or asset errors`);
+
+      if (route === "/skills/") {
+        assert.deepEqual(state.subagentObservatory?.cells, [
+          "governed-work",
+          "visual-worker-pool",
+          "blind-qa",
+        ]);
+        assert.equal(
+          state.subagentObservatory?.visible,
+          true,
+          `Subagent Observatory should remain visible at ${width}x${height}`,
+        );
+        assert.equal(
+          state.subagentObservatory?.withinViewport,
+          true,
+          `Subagent Observatory should remain inside the viewport at ${width}x${height}`,
+        );
+      }
 
       if (width <= 844 && state.touchTarget) {
         assert.ok(
@@ -569,12 +602,12 @@ async function validatePublicRouteContext(browser, origin, tailwindRuntime) {
     assert.match(dashboardSource, /providers\?\.google\?\.enabled === true/);
     assert.match(dashboardSource, /providers\?\.stripe\?\.enabled === true/);
     assert.equal(/\/v0\/pilot-requests|\/v0\/commercial-events|posthog|analytics endpoint/i.test(changedCommercialSource), false, "Held intake and analytics capabilities must remain absent");
-    const routes = ["/", "/gate.html", "/benchmark/", "/genesis/", "/book/", "/research.html"];
+    const routes = ["/", "/gate.html", "/benchmark/", "/worlds/", "/genesis/", "/book/", "/research.html"];
     const expectedPrimary = [
-      ["Field", "/"],
+      ["Product", "/"],
       ["Gate", "/gate.html"],
       ["Evidence", "/benchmark/"],
-      ["Genesis", "/genesis/"],
+      ["Worlds", "/worlds/"],
     ];
     const results = [];
     for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
@@ -608,14 +641,14 @@ async function validatePublicRouteContext(browser, origin, tailwindRuntime) {
             links.map((link) => [(link.querySelector("b")?.textContent || link.textContent).trim(), link.getAttribute("href")]),
           );
           assert.deepEqual(primary, expectedPrimary, `${route} should expose the four production V2 worlds`);
-          assert.equal(await page.locator(".header-pilot").getAttribute("href"), "/#pilot");
-          assert.equal((await page.locator(".header-pilot").textContent()).trim(), "Request a pilot");
+          assert.equal(await page.locator(".header-pilot").getAttribute("href"), "/worlds/#early-access");
+          assert.equal((await page.locator(".header-pilot").textContent()).trim(), "Early access");
         } else {
           await page.locator(".nav-burger:visible").click();
           const mobilePrimary = await page.locator(".mobile-section:not(.mobile-section--system) .mobile-link:visible").evaluateAll((links) =>
             links.map((link) => [(link.querySelector("strong")?.textContent || link.textContent).trim(), link.getAttribute("href")]),
           );
-          assert.deepEqual(mobilePrimary, [...expectedPrimary, ["Request a pilot", "/#pilot"]]);
+          assert.deepEqual(mobilePrimary, [...expectedPrimary, ["Early access", "/worlds/#early-access"]]);
         }
         assert.deepEqual(errors, [], `${route} commercial navigation should not emit browser errors`);
         results.push(`${route}@${viewport.width}x${viewport.height}`);
@@ -636,11 +669,11 @@ async function validatePublicRouteContext(browser, origin, tailwindRuntime) {
     }, commercialKeys);
     assert.deepEqual(missingCommercialTranslations, [], "Changed production V2 copy should be synchronized across EN/UA/RU");
     await localePage.locator('[data-lang="uk"]:visible').first().click();
-    assert.equal((await localePage.locator(".site-nav > a.nav-link b").first().textContent()).trim(), "Поле");
-    assert.equal((await localePage.locator(".header-pilot").textContent()).trim(), "Запросити пілот");
+    assert.equal((await localePage.locator(".site-nav > a.nav-link b").first().textContent()).trim(), "Продукт");
+    assert.equal((await localePage.locator(".header-pilot").textContent()).trim(), "Ранній доступ");
     await localePage.locator('[data-lang="ru"]:visible').first().click();
-    assert.equal((await localePage.locator(".site-nav > a.nav-link b").first().textContent()).trim(), "Поле");
-    assert.equal((await localePage.locator(".header-pilot").textContent()).trim(), "Запросить пилот");
+    assert.equal((await localePage.locator(".site-nav > a.nav-link b").first().textContent()).trim(), "Продукт");
+    assert.equal((await localePage.locator(".header-pilot").textContent()).trim(), "Ранний доступ");
     assert.deepEqual(localeErrors, []);
     await localeContext.close();
     return results;
@@ -775,6 +808,7 @@ async function validateSystemMap(browser, origin, tailwindRuntime) {
   {
     const expectedHrefs = [
       "/system/",
+      "/worlds/",
       "/pilots/support.html",
       "/account/",
       "/tesser/",
@@ -1022,6 +1056,19 @@ async function validateNoJavaScript(browser, origin) {
       noscriptLength: document.querySelector("noscript")?.textContent.trim().length || 0,
       scenes: document.querySelectorAll("[data-scene]").length,
       eras: document.querySelectorAll("[data-era]").length,
+      subagentObservatory: (() => {
+        const root = document.querySelector("[data-subagent-observatory]");
+        if (!root) return null;
+        return {
+          mode: root.dataset.mode,
+          connection: root.dataset.connection,
+          cells: [...root.querySelectorAll("[data-subagent-cell]")].map((cell) => cell.dataset.subagentCell),
+          runtime: root.querySelector("[data-subagent-runtime]")?.textContent.trim(),
+          inventory: root.querySelector("[data-subagent-inventory]")?.textContent.trim(),
+          receipts: root.querySelector("[data-subagent-receipts]")?.textContent.trim(),
+          controls: root.querySelectorAll('button,form,input,select,textarea,[role="button"],[data-dispatch-control]').length,
+        };
+      })(),
     }));
 
     assert.equal(state.overflow, 0, `${route} no-JS baseline should not overflow`);
@@ -1041,6 +1088,17 @@ async function validateNoJavaScript(browser, origin) {
     }
     if (route === "/genesis/archive/v02/") {
       assert.equal(state.scenes, 9, "Genesis v02 archive should keep all nine scenes without JavaScript");
+    }
+    if (route === "/skills/") {
+      assert.deepEqual(state.subagentObservatory, {
+        mode: "static",
+        connection: "not_connected",
+        cells: ["governed-work", "visual-worker-pool", "blind-qa"],
+        runtime: "TESSER Local · NOT_CONNECTED",
+        inventory: "60 UNIQUE · 1 READY",
+        receipts: "NONE PUBLISHED",
+        controls: 0,
+      });
     }
 
     results.push(route);
@@ -1915,6 +1973,34 @@ async function validateGenesisEvolutionTrace(browser, origin, tailwindRuntime) {
 }
 
 async function validateSkillForge(browser, origin, tailwindRuntime) {
+  const subagentRegistrySource = fs.readFileSync(
+    path.join(ROOT, "skills", "data", "subagent-registry.json"),
+    "utf8",
+  );
+  const subagentRegistry = JSON.parse(subagentRegistrySource);
+  assert.equal(subagentRegistry.schema_version, "semeai.subagent-box.v0.1");
+  assert.equal(subagentRegistry.snapshot_kind, "SANITIZED_STATIC_SNAPSHOT");
+  assert.deepEqual(subagentRegistry.catalog_summary, {
+    unique_skills: 60,
+    ready: 1,
+    partial: 1,
+    host_bound: 58,
+  });
+  assert.equal(subagentRegistry.runtime.connection_state, "NOT_CONNECTED");
+  assert.equal(subagentRegistry.runtime.live_instances, null);
+  assert.equal(subagentRegistry.runtime.public_endpoint, false);
+  assert.deepEqual(subagentRegistry.cells.map((cell) => cell.cell_id), [
+    "governed-work",
+    "visual-worker-pool",
+    "blind-qa",
+  ]);
+  assert.doesNotMatch(subagentRegistrySource, /[A-Z]:\\/i, "Public snapshot must not expose local paths");
+  assert.doesNotMatch(
+    subagentRegistrySource,
+    /oauth|refresh[_ -]?token|access[_ -]?token|cookie|password|secret/i,
+    "Public snapshot must not expose secret-bearing fields",
+  );
+
   const context = await browser.newContext({
     viewport: { width: 1440, height: 900 },
     locale: "en-US",
@@ -1926,6 +2012,7 @@ async function validateSkillForge(browser, origin, tailwindRuntime) {
   await wirePage(page, tailwindRuntime, errors);
   await loadRoute(page, origin, "/skills/");
   await page.waitForFunction(() => document.querySelector("#skills-status")?.dataset.state === "ready");
+  await page.waitForFunction(() => document.querySelector("#subagent-status")?.dataset.state === "ready");
 
   const state = await page.evaluate(() => ({
     skills: document.querySelectorAll(".skill-record").length,
@@ -1943,6 +2030,26 @@ async function validateSkillForge(browser, origin, tailwindRuntime) {
     artifactRows: document.querySelectorAll(".artifact-list > li").length,
     testEvidenceRows: document.querySelectorAll(".case-tests").length,
     knownBoundaries: document.querySelectorAll(".evaluation-boundaries__item li").length,
+    observatory: (() => {
+      const root = document.querySelector("[data-subagent-observatory]");
+      if (!root) return null;
+      return {
+        mode: root.dataset.mode,
+        connection: root.dataset.connection,
+        dispatch: root.dataset.dispatch,
+        releaseAuthority: root.dataset.releaseAuthority,
+        cells: [...root.querySelectorAll("[data-subagent-cell]")].map((cell) => cell.dataset.subagentCell),
+        cellTitles: [...root.querySelectorAll("[data-subagent-cell] h3")].map((node) => node.textContent.trim()),
+        runtime: root.querySelector("[data-subagent-runtime]")?.textContent.trim(),
+        inventory: root.querySelector("[data-subagent-inventory]")?.textContent.trim(),
+        receipts: root.querySelector("[data-subagent-receipts]")?.textContent.trim(),
+        controls: root.querySelectorAll('button,form,input,select,textarea,[role="button"],[data-dispatch-control]').length,
+        externalRefs: [...root.querySelectorAll("[src],[href]")]
+          .map((node) => new URL(node.getAttribute("src") || node.getAttribute("href"), location.href))
+          .filter((url) => url.origin !== location.origin)
+          .map(String),
+      };
+    })(),
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     unsafe: window.__unsafe,
   }));
@@ -1979,6 +2086,19 @@ async function validateSkillForge(browser, origin, tailwindRuntime) {
   assert.equal(state.artifactRows, 18);
   assert.equal(state.testEvidenceRows, 7);
   assert.equal(state.knownBoundaries, 15);
+  assert.deepEqual(state.observatory, {
+    mode: "static",
+    connection: "not_connected",
+    dispatch: "false",
+    releaseAuthority: "false",
+    cells: ["governed-work", "visual-worker-pool", "blind-qa"],
+    cellTitles: ["GOVERNED WORK CELL", "VISUAL WORKER POOL", "BLIND QA CELL"],
+    runtime: "TESSER Local · NOT_CONNECTED",
+    inventory: "60 UNIQUE · 1 READY",
+    receipts: "NONE PUBLISHED",
+    controls: 0,
+    externalRefs: [],
+  });
   assert.equal(state.overflow, 0);
   assert.equal(state.unsafe, undefined);
 
@@ -2002,8 +2122,23 @@ async function validateSkillForge(browser, origin, tailwindRuntime) {
 
   await page.locator('[data-lang="uk"]:visible').first().click();
   assert.equal(await page.locator("#skills-title").innerText(), "МЕТОД СТАЄ КАНДИДАТОМ.\nПЕРЕГЛЯД ВИРІШУЄ ДОПУСК.");
+  assert.deepEqual(await page.locator("[data-subagent-cell] h3").allInnerTexts(), [
+    "КЕРОВАНИЙ РОБОЧИЙ ОСЕРЕДОК",
+    "ПУЛ ВІЗУАЛЬНИХ ВИКОНАВЦІВ",
+    "ОСЕРЕДОК СЛІПОЇ ПЕРЕВІРКИ",
+  ]);
   await page.locator('[data-lang="ru"]:visible').first().click();
   assert.equal(await page.locator("#skills-title").innerText(), "МЕТОД СТАНОВИТСЯ КАНДИДАТОМ.\nПРОВЕРКА РЕШАЕТ ДОПУСК.");
+  assert.deepEqual(await page.locator("[data-subagent-cell] h3").allInnerTexts(), [
+    "УПРАВЛЯЕМАЯ РАБОЧАЯ ЯЧЕЙКА",
+    "ПУЛ ВИЗУАЛЬНЫХ ИСПОЛНИТЕЛЕЙ",
+    "ЯЧЕЙКА СЛЕПОЙ ПРОВЕРКИ",
+  ]);
+  assert.equal(await page.locator("#registry-counts").innerText(), "2 REVIEW · 0 ADMITTED");
+  assert.equal(await page.locator(".case-record").count(), 9);
+  assert.equal(await page.locator("[data-subagent-runtime]").innerText(), "TESSER Local · NOT_CONNECTED");
+  assert.equal(await page.locator("[data-subagent-inventory]").innerText(), "60 UNIQUE · 1 READY");
+  assert.equal(await page.locator("[data-subagent-receipts]").innerText(), "NONE PUBLISHED");
 
   const unexpectedExternal = requests.filter((url) => {
     const parsed = new URL(url);
@@ -2019,8 +2154,26 @@ async function validateSkillForge(browser, origin, tailwindRuntime) {
     false,
     "Skill evidence must not use unsafe innerHTML",
   );
+  assert.equal(
+    fs.readFileSync(path.join(ROOT, "skills", "assets", "subagents.js"), "utf8").includes("innerHTML"),
+    false,
+    "Subagent evidence must not use unsafe innerHTML",
+  );
   await context.close();
-  return { candidates: 2, admitted: 0, cases: 9, languages: ["en", "uk", "ru"] };
+  return {
+    candidates: 2,
+    admitted: 0,
+    cases: 9,
+    languages: ["en", "uk", "ru"],
+    subagentObservatory: {
+      mode: "static",
+      connection: "not_connected",
+      cells: 3,
+      inventory: "60 UNIQUE · 1 READY",
+      publicReceipts: "NONE PUBLISHED",
+      dispatchControls: 0,
+    },
+  };
 }
 
 async function validateAxiomArchiveShell(browser, origin, tailwindRuntime) {

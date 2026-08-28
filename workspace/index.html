@@ -47,6 +47,7 @@
         <a class="private-brand" href="/" aria-label="SemeAI home"><img src="/assets/brand/semeai-mark.svg" alt="" /><span><strong>SemeAI</strong><small data-identity-i18n="workspace.kicker">PRIVATE WORKSPACE / V1</small></span></a>
         <nav aria-label="Workspace actions">
           <div class="lang-switch" role="group" aria-label="Language"><button class="lang-btn" data-lang="en" type="button">EN</button><button class="lang-btn" data-lang="uk" type="button">UA</button><button class="lang-btn" data-lang="ru" type="button">RU</button></div>
+          <a href="/worlds/" data-identity-i18n="workspace.worlds">Worlds</a>
           <a href="/account/" data-identity-i18n="workspace.account">Account</a>
           <button type="button" data-identity-sign-out data-identity-i18n="workspace.signout">Sign out</button>
         </nav>
@@ -71,10 +72,32 @@
         </section>
 
         <section class="workspace-quick-grid" aria-label="Quick actions">
-          <a class="workspace-mission-entry" href="/mission/"><span>01 / ONE REAL LOOP</span><strong data-identity-i18n="workspace.mission">Open Mission Control</strong><b aria-hidden="true">→</b></a>
-          <a href="/gate.html"><span>02 / LIVE AUTHORITY</span><strong data-identity-i18n="workspace.gate">Run Gate</strong><b aria-hidden="true">→</b></a>
-          <a href="/benchmark/"><span>03 / REAL EVIDENCE</span><strong data-identity-i18n="workspace.benchmark">Benchmark repository</strong><b aria-hidden="true">→</b></a>
-          <a class="workspace-tesser-entry" href="/tesser/"><span>04 / LOCAL INTELLIGENCE</span><strong data-identity-i18n="workspace.tesser">Open TESSER</strong><b aria-hidden="true">→</b></a>
+          <a class="workspace-access-entry" href="#early-access"><span>01 / REPOSITORY WORLDS</span><strong data-identity-i18n="workspace.access.quick">Early access</strong><b aria-hidden="true">↓</b></a>
+          <a class="workspace-mission-entry" href="/mission/"><span>02 / ONE REAL LOOP</span><strong data-identity-i18n="workspace.mission">Open Mission Control</strong><b aria-hidden="true">→</b></a>
+          <a href="/gate.html"><span>03 / LIVE AUTHORITY</span><strong data-identity-i18n="workspace.gate">Run Gate</strong><b aria-hidden="true">→</b></a>
+          <a href="/benchmark/"><span>04 / REAL EVIDENCE</span><strong data-identity-i18n="workspace.benchmark">Benchmark repository</strong><b aria-hidden="true">→</b></a>
+        </section>
+
+        <section id="early-access" class="workspace-access" aria-labelledby="workspace-access-title">
+          <header class="workspace-access__header">
+            <div><p class="identity-index" data-identity-i18n="workspace.access.index">01 / EARLY ACCESS</p><h2 id="workspace-access-title" data-identity-i18n="workspace.access.title">Enter the first repository world.</h2></div>
+            <p data-identity-i18n="workspace.access.lead">Your authenticated identity may request NARTHEX access. The request, owner decision, product entitlement, and build release remain separate records.</p>
+          </header>
+          <article class="workspace-access-product" data-early-access-product="narthex-repository-worlds">
+            <div class="workspace-access-product__world" aria-hidden="true"><i></i><i></i><i></i><span>N</span></div>
+            <div class="workspace-access-product__copy">
+              <div class="workspace-access-product__state"><span>LOCAL PLAYABLE CANDIDATE</span><strong id="workspace-access-state">CHECKING ACCESS</strong></div>
+              <h3>NARTHEX <small>REPOSITORY WORLDS</small></h3>
+              <p data-identity-i18n="workspace.access.body">Kyirosa and Sirkatal form the first authored world candidate. There is no public game download yet.</p>
+              <dl><div><dt>REQUEST</dt><dd>RLS PROTECTED</dd></div><div><dt>ENTITLEMENT</dt><dd>OWNER ADMITTED</dd></div><div><dt>BUILD DELIVERY</dt><dd>NOT CONNECTED</dd></div></dl>
+              <div class="workspace-access-product__actions">
+                <button id="workspace-access-request" type="button" data-identity-i18n="workspace.access.request" disabled>Request early access</button>
+                <a href="/worlds/" data-identity-i18n="workspace.access.inspect">Inspect the world</a>
+              </div>
+              <p id="workspace-access-message" class="workspace-access-message" role="status" aria-live="polite" data-identity-i18n="workspace.access.loading">Checking your access record…</p>
+            </div>
+          </article>
+          <p class="workspace-access-truth" data-identity-i18n="workspace.access.truth">Access admission is not Gate release authority. No download appears until a real packaged build and private delivery contract are admitted.</p>
         </section>
 
         <section id="tesser-local" class="workspace-tesser" aria-labelledby="workspace-tesser-title">

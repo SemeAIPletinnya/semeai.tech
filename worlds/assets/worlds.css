@@ -1,0 +1,145 @@
+:root {
+  --worlds-ink: #eee7d8;
+  --worlds-muted: #a9a395;
+  --worlds-gold: #c5aa67;
+  --worlds-cyan: #73c6ca;
+  --worlds-line: rgba(238, 231, 216, 0.14);
+  --worlds-stone: #101211;
+}
+
+body.mode-worlds {
+  min-height: 100vh;
+  color: var(--worlds-ink);
+  background:
+    linear-gradient(rgba(238, 231, 216, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(238, 231, 216, 0.022) 1px, transparent 1px),
+    radial-gradient(circle at 76% 10%, rgba(197, 170, 103, 0.08), transparent 30%),
+    #070807;
+  background-size: 56px 56px, 56px 56px, auto, auto;
+}
+
+.worlds-main {
+  width: min(1400px, calc(100% - 48px));
+  margin: 0 auto;
+  padding-bottom: 110px;
+}
+
+.worlds-kicker {
+  margin: 0 0 22px;
+  color: var(--worlds-gold);
+  font: 600 0.68rem/1.4 var(--font-mono, monospace);
+  letter-spacing: 0.16em;
+}
+
+.worlds-hero {
+  min-height: 700px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(380px, 0.65fr);
+  gap: clamp(48px, 8vw, 120px);
+  align-items: center;
+  border-bottom: 1px solid var(--worlds-line);
+}
+
+.worlds-hero h1 {
+  max-width: 920px;
+  margin: 0;
+  font: 500 clamp(3.4rem, 7vw, 7.4rem)/0.87 var(--font-display, sans-serif);
+  letter-spacing: -0.066em;
+}
+
+.worlds-hero h1 em { color: var(--worlds-gold); font-style: normal; }
+.worlds-hero__copy > p:not(.worlds-kicker) { max-width: 760px; margin: 34px 0 0; color: var(--worlds-muted); font-size: clamp(1rem, 1.5vw, 1.22rem); line-height: 1.7; }
+.worlds-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.worlds-action { min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border: 1px solid var(--worlds-line); font: 600 0.68rem/1 var(--font-mono, monospace); letter-spacing: .1em; text-transform: uppercase; }
+.worlds-action--primary { border-color: var(--worlds-gold); color: var(--worlds-gold); }
+
+.worlds-orbit {
+  min-height: 480px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--worlds-line);
+  background: radial-gradient(circle, rgba(115,198,202,.06), transparent 52%);
+  overflow: hidden;
+}
+
+.worlds-orbit::before,
+.worlds-orbit::after,
+.worlds-orbit > i { content: ""; position: absolute; inset: 15%; border: 1px solid var(--worlds-line); border-radius: 50%; }
+.worlds-orbit::after { inset: 29%; border-color: rgba(197,170,103,.24); }
+.worlds-orbit > i:nth-of-type(1) { inset: 7% 49%; border-radius: 0; }
+.worlds-orbit > i:nth-of-type(2) { inset: 49% 7%; border-radius: 0; }
+.worlds-orbit > i:nth-of-type(3) { inset: 23%; border-style: dashed; transform: rotate(28deg); }
+.worlds-orbit__core { width: 136px; aspect-ratio: 1; position: relative; z-index: 2; display: grid; place-content: center; text-align: center; border: 1px solid var(--worlds-gold); transform: rotate(45deg); background: #090a09; }
+.worlds-orbit__core span,.worlds-orbit__core small { transform: rotate(-45deg); }
+.worlds-orbit__core span { font: 500 3.6rem/1 var(--font-display, sans-serif); }
+.worlds-orbit__core small { margin-top: .45rem; color: var(--worlds-gold); font: .55rem/1 var(--font-mono, monospace); letter-spacing: .14em; }
+.worlds-orbit__node { position: absolute; z-index: 2; display: grid; gap: .35rem; color: var(--worlds-ink); font: 500 1.3rem/1 var(--font-display, sans-serif); }
+.worlds-orbit__node small { color: var(--worlds-muted); font: .5rem/1 var(--font-mono, monospace); letter-spacing: .12em; }
+.worlds-orbit__node--one { top: 12%; left: 10%; }
+.worlds-orbit__node--two { top: 20%; right: 9%; text-align: right; }
+.worlds-orbit__node--three { right: 12%; bottom: 10%; text-align: right; }
+
+.worlds-start,.worlds-boundary { display: grid; grid-template-columns: minmax(190px,.28fr) minmax(0,1fr); gap: 50px; padding: 90px 0; border-bottom: 1px solid var(--worlds-line); }
+.worlds-start h2,.worlds-boundary h2,.province-section h2 { max-width: 950px; margin: 0; font: 500 clamp(2.2rem,4.4vw,4.8rem)/.98 var(--font-display,sans-serif); letter-spacing: -.052em; }
+.worlds-start ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1px; margin: 42px 0 0; padding: 0; list-style: none; background: var(--worlds-line); border: 1px solid var(--worlds-line); }
+.worlds-start li { min-height: 220px; display: grid; grid-template-columns: 34px 1fr; gap: 14px; padding: 26px; background: #090a09; }
+.worlds-start li > span { color: var(--worlds-gold); font: .65rem/1 var(--font-mono,monospace); }
+.worlds-start strong { font: 500 1.45rem/1.05 var(--font-display,sans-serif); }
+.worlds-start li p { color: var(--worlds-muted); line-height: 1.6; }
+
+.world-product,.province-section { padding: 90px 0; border-bottom: 1px solid var(--worlds-line); }
+.world-product__header { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 34px; }
+.world-product__header h2 { margin: 0; font: 500 clamp(4.2rem,9vw,9rem)/.78 var(--font-display,sans-serif); letter-spacing: -.075em; }
+.world-lifecycle { display: grid; gap: .7rem; text-align: right; font: 600 .62rem/1.4 var(--font-mono,monospace); letter-spacing: .1em; }
+.world-lifecycle span { color: var(--worlds-cyan); }
+.world-lifecycle strong { color: var(--worlds-gold); }
+.world-product__stage { min-height: 510px; position: relative; overflow: hidden; border: 1px solid var(--worlds-line); background: linear-gradient(#929c9a 0 42%,#48534b 42% 55%,#151b18 55%); }
+.world-ridge { position: absolute; inset: 28% 0 0; background: linear-gradient(145deg,transparent 0 28%,#303a33 28% 51%,transparent 51%),linear-gradient(215deg,transparent 0 38%,#263129 38% 65%,transparent 65%); }
+.world-sanctuary { width: 21%; min-width: 190px; height: 58%; position: absolute; left: 52%; bottom: 17%; border: 1px solid rgba(238,231,216,.48); background: linear-gradient(90deg,#1b201d 0 17%,#c7b57e 17% 21%,#252a26 21% 79%,#c7b57e 79% 83%,#171b19 83%); clip-path: polygon(20% 0,80% 0,100% 100%,0 100%); }
+.world-thread { position: absolute; inset: auto 0 18%; height: 2px; background: linear-gradient(90deg,transparent,var(--worlds-cyan),var(--worlds-gold),transparent); opacity: .66; }
+.world-product__facts { display: grid; grid-template-columns: minmax(0,.75fr) minmax(520px,1fr); gap: 46px; align-items: start; margin-top: 30px; }
+.world-product__facts > p { margin: 0; color: var(--worlds-muted); font-size: 1.08rem; line-height: 1.75; }
+.world-product__facts dl { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1px; margin: 0; background: var(--worlds-line); }
+.world-product__facts dl div { padding: 18px; background: #090a09; }
+.world-product__facts dt { color: var(--worlds-muted); font: .55rem/1 var(--font-mono,monospace); letter-spacing: .1em; }
+.world-product__facts dd { margin: 10px 0 0; overflow-wrap: anywhere; font: 600 .65rem/1.4 var(--font-mono,monospace); }
+
+.province-section > header { display: flex; justify-content: space-between; align-items: end; gap: 34px; margin-bottom: 38px; }
+.province-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; border: 1px solid var(--worlds-line); background: var(--worlds-line); }
+.province-card { min-height: 520px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: end; padding: clamp(28px,4vw,52px); background: #101310; isolation: isolate; }
+.province-card::before { content:""; position:absolute; inset:0; z-index:-1; opacity:.62; }
+.province-card--kyirosa::before { background: radial-gradient(circle at 70% 18%,rgba(197,170,103,.35),transparent 18%),linear-gradient(155deg,transparent 35%,#343931 35% 50%,transparent 50%),linear-gradient(#898d7f,#1a211c); }
+.province-card--sirkatal::before { background: radial-gradient(circle at 32% 42%,rgba(115,198,202,.28),transparent 12%),linear-gradient(25deg,transparent 35%,#6b6046 35% 49%,transparent 49%),linear-gradient(#7c8579,#1c211c); }
+.province-card > span,.province-card > strong { color: var(--worlds-gold); font: 600 .58rem/1.4 var(--font-mono,monospace); letter-spacing: .12em; }
+.province-card h3 { margin: 18px 0; font: 500 clamp(3.2rem,6vw,6.6rem)/.8 var(--font-display,sans-serif); letter-spacing: -.065em; }
+.province-card p { max-width: 600px; color: #d0c9b9; line-height: 1.65; }
+.province-card > strong { margin-top: 20px; color: var(--worlds-cyan); }
+
+.worlds-boundary > div p { max-width: 760px; color: var(--worlds-muted); line-height: 1.7; }
+.worlds-boundary a { display: inline-flex; min-height: 48px; align-items: center; margin-top: 20px; padding: 0 20px; border: 1px solid var(--worlds-gold); color: var(--worlds-gold); font: 600 .65rem/1 var(--font-mono,monospace); letter-spacing: .1em; text-transform: uppercase; }
+
+@media (max-width: 900px) {
+  .worlds-main { width: min(100% - 28px,720px); }
+  .worlds-hero { min-height: auto; grid-template-columns: 1fr; padding: 62px 0; }
+  .worlds-orbit { min-height: 380px; }
+  .worlds-start,.worlds-boundary { grid-template-columns: 1fr; gap: 12px; padding: 64px 0; }
+  .worlds-start ol,.province-grid,.world-product__facts { grid-template-columns: 1fr; }
+  .world-product__facts { gap: 28px; }
+  .world-product__facts dl { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .world-product__header,.province-section > header { display: grid; }
+  .world-lifecycle { text-align: left; }
+  .world-product__stage { min-height: 390px; }
+}
+
+@media (max-width: 480px) {
+  .worlds-hero h1 { font-size: clamp(2.8rem,15vw,4.1rem); overflow-wrap: anywhere; }
+  .worlds-orbit { min-height: 320px; }
+  .worlds-orbit__node { font-size: 1rem; }
+  .world-product__facts dl { grid-template-columns: 1fr; }
+  .province-card { min-height: 430px; }
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

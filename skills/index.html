@@ -28,6 +28,7 @@
           </p>
           <div class="skills-actions">
             <a class="skills-action skills-action--primary" href="#registry" data-i18n="skills.action.registry">Inspect the registry</a>
+            <a class="skills-action" href="#subagents" data-i18n="skills.action.agents">Inspect subagent cells</a>
             <a class="skills-action" href="/docs/skill-forge-boundary.md" data-i18n="skills.action.contract">Read the admission boundary</a>
           </div>
         </div>
@@ -37,7 +38,7 @@
               <span>01</span>
               <div>
                 <strong data-i18n="skills.trace.evidence">WORKFLOW EVIDENCE</strong>
-                <small id="forge-evidence-state">STRUCTURED CASES</small>
+                <small id="forge-evidence-state">9 CASES RETAINED</small>
               </div>
               <i aria-hidden="true"></i>
             </li>
@@ -101,10 +102,64 @@
         </div>
       </section>
 
+      <section class="subagent-observatory" id="subagents" aria-labelledby="subagent-title" data-subagent-observatory data-mode="static" data-connection="not_connected" data-dispatch="false" data-release-authority="false">
+        <header class="subagent-heading">
+          <div>
+            <p class="skills-kicker">SUBAGENT OBSERVATORY / 03</p>
+            <h2 id="subagent-title" data-i18n="skills.agents.title">Bounded roles. No fabricated presence.</h2>
+          </div>
+          <p data-i18n="skills.agents.lede">
+            A sanitized snapshot of local worker patterns. It does not expose a live runtime, grant execution, or change Skill Forge admission.
+          </p>
+        </header>
+
+        <div class="subagent-runtime" aria-label="Subagent snapshot boundary" data-i18n-aria="skills.agents.runtime.aria">
+          <div class="subagent-aperture" aria-hidden="true">
+            <span></span><span></span><span></span><i></i>
+          </div>
+          <dl>
+            <div><dt data-i18n="skills.agents.runtime.label">RUNTIME</dt><dd id="subagent-runtime-state" data-subagent-runtime>TESSER Local · NOT_CONNECTED</dd></div>
+            <div><dt data-i18n="skills.agents.catalog.label">SKILL CATALOG</dt><dd id="subagent-skill-count" data-subagent-inventory>60 UNIQUE · 1 READY</dd></div>
+            <div><dt data-i18n="skills.agents.receipts.label">PUBLIC RECEIPTS</dt><dd id="subagent-receipt-state" data-subagent-receipts>NONE PUBLISHED</dd></div>
+          </dl>
+          <p data-i18n="skills.agents.runtime.boundary">
+            Observation is not admission. A role record is not a running worker. A candidate action is not an executed action.
+          </p>
+        </div>
+
+        <div id="subagent-grid" class="subagent-grid">
+          <article class="subagent-cell" data-subagent-cell="governed-work" data-cell-id="governed-work" data-implementation="real">
+            <header class="subagent-cell__head"><span class="subagent-cell__index">01</span><strong class="subagent-cell__state">REAL</strong></header>
+            <h3 data-i18n="skills.agents.cell.governed.name">GOVERNED WORK CELL</h3>
+            <p class="subagent-cell__summary" data-i18n="skills.agents.cell.governed.summary">A real local workflow can recover context and compose a bounded candidate.</p>
+            <p class="subagent-cell__boundary" data-i18n="skills.agents.cell.governed.boundary">It has no public execution or release authority.</p>
+          </article>
+          <article class="subagent-cell" data-subagent-cell="visual-worker-pool" data-cell-id="visual-worker-pool" data-implementation="prototype">
+            <header class="subagent-cell__head"><span class="subagent-cell__index">02</span><strong class="subagent-cell__state">PROTOTYPE</strong></header>
+            <h3 data-i18n="skills.agents.cell.visual.name">VISUAL WORKER POOL</h3>
+            <p class="subagent-cell__summary" data-i18n="skills.agents.cell.visual.summary">Base and row-worker templates support bounded visual production.</p>
+            <p class="subagent-cell__boundary" data-i18n="skills.agents.cell.visual.boundary">Host-bound tools are not publicly invokable from this page.</p>
+          </article>
+          <article class="subagent-cell" data-subagent-cell="blind-qa" data-cell-id="blind-qa" data-implementation="prototype">
+            <header class="subagent-cell__head"><span class="subagent-cell__index">03</span><strong class="subagent-cell__state">PROTOTYPE</strong></header>
+            <h3 data-i18n="skills.agents.cell.qa.name">BLIND QA CELL</h3>
+            <p class="subagent-cell__summary" data-i18n="skills.agents.cell.qa.summary">An isolated review role can inspect evidence without another worker's verdict.</p>
+            <p class="subagent-cell__boundary" data-i18n="skills.agents.cell.qa.boundary">Review remains separate from Gate admission and release.</p>
+          </article>
+        </div>
+        <div class="subagent-observatory__foot">
+          <p id="subagent-status" class="skills-status" role="status" aria-live="polite">Loading sanitized subagent evidence…</p>
+          <a href="/docs/subagent-observatory-boundary.md" data-i18n="skills.agents.contract">Read the observatory boundary</a>
+        </div>
+        <noscript>
+          <p class="skills-noscript" data-i18n="skills.agents.noscript">The static role and authority boundary remains readable. No live worker state is claimed.</p>
+        </noscript>
+      </section>
+
       <section class="case-section" aria-labelledby="cases-title">
         <header class="skills-heading">
           <div>
-            <p class="skills-kicker">EVALUATION TRACE / 03</p>
+            <p class="skills-kicker">EVALUATION TRACE / 04</p>
             <h2 id="cases-title" data-i18n="skills.cases.title">Available evaluation cases.</h2>
           </div>
         </header>
@@ -114,7 +169,7 @@
       </section>
 
       <section class="marketplace-boundary" aria-labelledby="marketplace-title">
-        <p class="skills-kicker">DISTRIBUTION / 04</p>
+        <p class="skills-kicker">DISTRIBUTION / 05</p>
         <div>
           <h2 id="marketplace-title" data-i18n="skills.market.title">Marketplace remains a future hypothesis.</h2>
           <p data-i18n="skills.market.body">
@@ -138,5 +193,6 @@
     <script type="module" src="/assets/js/axiom-presence-register.mjs?v=20260731-premium"></script>
     <script defer src="/assets/js/axiom-agent.js?v=20260731-premium"></script>
     <script src="/skills/assets/skills.js?v=20260728b" defer></script>
+    <script src="/skills/assets/subagents.js?v=20260828a" defer></script>
   </body>
 </html>

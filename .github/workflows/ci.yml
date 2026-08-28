@@ -57,5 +57,14 @@ jobs:
       - name: Identity, workspace, and owner CRM contracts
         run: npm run test:identity
 
+      - name: Mission Control contracts
+        run: npm run test:mission
+
+      - name: Product world contracts
+        run: npm run test:world
+
+      - name: TESSER rendered contracts
+        run: npm run test:tesser
+
       - name: Cross-route browser contract
         run: npm run test:site
